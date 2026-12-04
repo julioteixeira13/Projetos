@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2da0cff75ef748f3a83bc85cbe65d740" Name="Diagram1" ZoomLevel="76">
+        <EntityTypeShape EntityType="PanificaModel.Categoria" Width="1.5" PointX="0.75" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.Equipamento" Width="1.5" PointX="6" PointY="26.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.Estoque" Width="1.5" PointX="5.25" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.EstoqueMovimentado" Width="1.5" PointX="8.25" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.Fornecedor" Width="1.5" PointX="3.75" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.Funcionario" Width="1.5" PointX="1.5" PointY="19.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.Operacao" Width="1.5" PointX="3.75" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.OrdemServico" Width="1.5" PointX="6" PointY="22.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.OrdemServicoItem" Width="1.5" PointX="8.25" PointY="25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.Perfil" Width="1.5" PointX="6.75" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.PermissaoUsuario" Width="1.5" PointX="9" PointY="20.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.Preco" Width="1.5" PointX="5.25" PointY="12.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.PrestadorServico" Width="1.5" PointX="3.75" PointY="25.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.Produto" Width="1.5" PointX="3" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.RegistroEntrada" Width="1.5" PointX="6" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.RegistroEntradaItem" Width="1.5" PointX="8.25" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.RegistroSaida" Width="1.5" PointX="6" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.RegistroSaidaItem" Width="1.5" PointX="8.25" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.UnidadeMedida" Width="1.5" PointX="0.75" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.Usuario" Width="1.5" PointX="3.75" PointY="20.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_EntradaProdutoItem" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_Estoque" Width="1.5" PointX="10.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_EstoqueMovimentado" Width="1.5" PointX="10.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_OrdemServico" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_OrdemServicoItem" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_Permissao" Width="1.5" PointX="12.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_Produto" Width="1.5" PointX="12.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_RegistroEntrada" Width="1.5" PointX="10.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_RegistroSaida" Width="1.5" PointX="12.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_RelatorioEntradaProduto" Width="1.5" PointX="14.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_RelatorioOrdemServico" Width="1.5" PointX="14.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_RelatorioQtdEstoque" Width="1.5" PointX="14.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PanificaModel.View_RelatorioSaidaProduto" Width="1.5" PointX="16.75" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="PanificaModel.FK_Produto_Categoria" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_OrdemServicoItem_Equipamento" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_Estoque_Produto" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_EstoqueMovimentado_Produto" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_EstoqueMovimentado_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_RegistroEntrada_Fornecedor" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_Usuario_Funcionario" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_RegistroSaida_Operacao" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_OrdemServico_PrestadorServico" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_OrdemServico_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_OrdemServicoItem_OrdemServico" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_PermissaoUsuario_Perfil" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_PermissaoUsuario_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_Preco_Produto" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_Produto_UnidadeMedida" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_RegistroEntradaItem_Produto" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_RegistroSaidaItem_Produto" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_RegistroEntrada_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_RegistroEntradaItem_RegistroEntrada" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_RegistroSaida_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="PanificaModel.FK_RegistroSaidaItem_RegistroSaida" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="PanificaModel.View_SaidaProdutoItem" Width="2.5" PointX="16.625" PointY="5.625" />
+        <EntityTypeShape EntityType="PanificaModel.View_EstoqueNivelBaixo" Width="1.5" PointX="17.375" PointY="8.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

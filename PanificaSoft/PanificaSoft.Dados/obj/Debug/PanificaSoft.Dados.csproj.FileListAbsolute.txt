@@ -1,0 +1,53 @@
+D:\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.csprojResolveAssemblyReference.cache
+D:\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.dll.config
+D:\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.dll
+D:\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.pdb
+D:\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.dll
+D:\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.SqlServer.dll
+D:\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dominio.dll
+D:\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dominio.pdb
+D:\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.xml
+D:\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.SqlServer.xml
+D:\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.dll
+D:\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.pdb
+C:\Users\Julio Cesar\Documents\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.dll.config
+C:\Users\Julio Cesar\Documents\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.dll
+C:\Users\Julio Cesar\Documents\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.pdb
+C:\Users\Julio Cesar\Documents\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.dll
+C:\Users\Julio Cesar\Documents\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\Julio Cesar\Documents\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.xml
+C:\Users\Julio Cesar\Documents\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\Julio Cesar\Documents\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.dll
+C:\Users\Julio Cesar\Documents\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.pdb
+C:\Users\Julio Cesar\Documents\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.csprojResolveAssemblyReference.cache
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.dll.config
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.dll
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.pdb
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.dll
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.xml
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.dll
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.pdb
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.csprojResolveAssemblyReference.cache
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.dll.config
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.pdb
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.xml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.csprojResolveAssemblyReference.cache
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.pdb
+C:\Backup JC\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.dll.config
+C:\Backup JC\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.dll
+C:\Backup JC\PanificaSoft\PanificaSoft.Dados\bin\Debug\PanificaSoft.Dados.pdb
+C:\Backup JC\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.dll
+C:\Backup JC\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.SqlServer.dll
+C:\Backup JC\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.xml
+C:\Backup JC\PanificaSoft\PanificaSoft.Dados\bin\Debug\EntityFramework.SqlServer.xml
+C:\Backup JC\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.csproj.AssemblyReference.cache
+C:\Backup JC\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.csproj.CoreCompileInputs.cache
+C:\Backup JC\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.dll
+C:\Backup JC\PanificaSoft\PanificaSoft.Dados\obj\Debug\PanificaSoft.Dados.pdb

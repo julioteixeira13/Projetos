@@ -1,0 +1,24 @@
+﻿<Window x:Class="PanificaSoft.View.FrmVisualizaoRealatorio"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       
+        
+        Title="Visualizador de Relatório" Height="400" Width="400" Background="{DynamicResource menuGradiente}"  WindowState="Maximized" WindowStartupLocation="CenterOwner">
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="menuGradiente" EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="SteelBlue" Offset="1" />
+            <GradientStop Color="#FFD4D4D4" Offset="0" />
+        </LinearGradientBrush>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <!--<WindowsFormsHost Margin="2">
+            <rvWf:ReportViewer x:Name="VisaoRelatorio"  RenderingComplete="reportViewer_RenderingComplete" Width="200" Height="200"></rvWf:ReportViewer>
+        </WindowsFormsHost>-->
+      
+       
+    </Grid>
+</Window>

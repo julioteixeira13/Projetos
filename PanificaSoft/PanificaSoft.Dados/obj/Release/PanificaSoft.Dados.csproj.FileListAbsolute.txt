@@ -1,0 +1,10 @@
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Release\PanificaSoft.Dados.dll.config
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Release\PanificaSoft.Dados.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Release\PanificaSoft.Dados.pdb
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Release\EntityFramework.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Release\EntityFramework.SqlServer.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Release\EntityFramework.xml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\bin\Release\EntityFramework.SqlServer.xml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\obj\Release\PanificaSoft.Dados.csprojResolveAssemblyReference.cache
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\obj\Release\PanificaSoft.Dados.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.Dados\obj\Release\PanificaSoft.Dados.pdb

@@ -1,0 +1,470 @@
+﻿<Window x:Class="PanificaSoft.View.FrmPrestadorServico"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+        Title="Cadastro de Prestador Servico"
+        Height="500" 
+        Width="900" 
+        Background="{DynamicResource gradienteJanela}"
+        WindowStartupLocation="CenterOwner"      
+        FocusManager.FocusedElement="{Binding ElementName=btnNovoPrestadorServico}" Loaded="Window_Loaded" ResizeMode="CanMinimize">
+
+    <Window.Resources>
+        <Style x:Key="fonte" TargetType="Label">
+            <Setter  Property="FontSize" Value="15"/>
+        </Style>
+        <LinearGradientBrush x:Key="gradienteJanela" EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="SteelBlue" Offset="1" />
+            <GradientStop Color="LightSteelBlue" Offset="0" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="gradiente" EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="White" Offset="1" />
+            <GradientStop Color="LightSteelBlue" Offset="0" />
+            <GradientStop Color="White" Offset="1" />
+        </LinearGradientBrush>
+    </Window.Resources>
+
+    <Grid ShowGridLines="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <TabControl Height="435"
+                    Width="838" 
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top" 
+                    Grid.Row="1"
+                    Margin="4">
+
+            <TabItem Header="Cadastro"                  
+                     Style="{StaticResource tabPersonalizado}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+
+                    </Grid.ColumnDefinitions>
+                    <WrapPanel  Grid.Row="0"
+                                Grid.Column="0" 
+                                Orientation="Horizontal"  >
+                        <Button x:Name="btnNovoPrestadorServico" 
+                                Style="{StaticResource botaoEstilizado}"
+                                Width="70"  
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left" 
+                                Margin="5" 
+                                 
+                                TabIndex="16" Click="btnNovoPrestadorServico_Click" >
+                            <DockPanel>
+                                <Label HorizontalAlignment="Center" 
+                                       DockPanel.Dock="Bottom" 
+                                       Content="Novo"/>
+                                <Image Source="/Images/Add.png" 
+                                       Width="48"
+                                       Height="48"/>
+                            </DockPanel>
+                        </Button>
+                        <Button x:Name="btnCancelarPrestadorServico" 
+                                Style="{StaticResource botaoEstilizado}"
+                                  
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left" 
+                                Margin="5" 
+                                 
+                                TabIndex="15" Click="btnCancelarPrestadorServico_Click" >
+                            <DockPanel>
+                                <Label HorizontalAlignment="Center" 
+                                       DockPanel.Dock="Bottom" 
+                                       Content="Cancelar"/>
+                                <Image Source="/Images/cancel.png" 
+                                       Width="48"
+                                       Height="48"/>
+                            </DockPanel>
+                        </Button>
+                        <Button Style="{StaticResource botaoEstilizado}"
+                                Width="70" 
+                                VerticalAlignment="Top" 
+                                HorizontalAlignment="Left"  
+                                Margin="5" 
+                                TabIndex="12" 
+                                x:Name="btnSalvarPrestadorServico" Click="btnSalvarPrestadorServico_Click" >
+                            <DockPanel>
+                                <Label HorizontalAlignment="Center"
+                                       DockPanel.Dock="Bottom" 
+                                       Content="Salvar"/>
+                                <Image Source="/Images/Save.png" 
+                                       Width="48"
+                                       Height="48"/>
+                            </DockPanel>
+                        </Button>
+                        <Button Style="{StaticResource botaoEstilizado}"
+                                Width="70" 
+                                VerticalAlignment="Top" 
+                                HorizontalAlignment="Left"  
+                                Margin="5" 
+                                TabIndex="13" 
+                                x:Name="btnAlterarPrestadorServico" Click="btnAlterarPrestadorServico_Click">
+                            <DockPanel>
+                                <Label HorizontalAlignment="Center" 
+                                       DockPanel.Dock="Bottom"
+                                       Content="Alterar"/>
+                                <Image Source="/Images/Modify.png" 
+                                       Width="48" 
+                                       Height="48"/>
+                            </DockPanel>
+                        </Button>
+                        <!--<Button Style="{StaticResource botaoEstilizado}"
+                                Width="70"
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left"  
+                                Margin="5" 
+                                TabIndex="15"
+                                x:Name="btnExcluirPrestadorServico" Click="btnExcluirPrestadorServico_Click" >
+                            <DockPanel>
+                                <Label HorizontalAlignment="Center"
+                                       DockPanel.Dock="Bottom"
+                                       Content="Excluir"/>
+                                <Image Source="/Images/Delete.png"
+                                       Width="48" 
+                                       Height="48"/>
+                            </DockPanel>
+                        </Button>-->
+                        <Button Style="{StaticResource botaoEstilizado}" 
+                                Width="70" 
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left"
+                                Margin="5" 
+                                TabIndex="14" 
+                                x:Name="btnSair" Click="btnSair_Click" >
+                            <DockPanel>
+                                <Label HorizontalAlignment="Center"
+                                       DockPanel.Dock="Bottom"
+                                       Content="Sair"/>
+                                <Image Source="/Images/fechar.png"
+                                       Width="48"
+                                       Height="48"/>
+                            </DockPanel>
+                        </Button>
+                    </WrapPanel>
+                    <GroupBox HorizontalAlignment="Left" 
+                              Width="820" 
+                              VerticalAlignment="Center"
+                              Header="Dados de Prestador de Serviço" 
+                              Grid.Row="1" 
+                              Margin="2" >
+                        <Grid x:Name="GridPrestadorServico">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="100"/>
+
+                            </Grid.ColumnDefinitions>
+                            <Grid.CommandBindings>
+                                <CommandBinding Command="New" CanExecute="Validacao_CanExecute" Executed="Validacao_Executed" />
+                            </Grid.CommandBindings>
+                            
+                            <Label x:Name="lblCodigo"
+                                   Grid.Row="0"
+                                   Grid.Column="0" 
+                                   Content="Código" 
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Top" 
+                                   Margin="2,10,0,0"/>
+                            <TextBox Template="{StaticResource TextBoxArredondado}"
+                                     Grid.Row="1"
+                                     Grid.Column="0" 
+                                     x:Name="txtCodigoPrestador"
+                                     Height="30" 
+                                     Width="99"
+                                     HorizontalAlignment="Left"
+                                     VerticalAlignment="Top" 
+                                     Margin="2,0,0,0"
+                                     TabIndex="0"
+                                     LostKeyboardFocus="txtCodigoFornecdor_LostKeyboardFocus"
+                                     MaxLength="10"
+                                     PreviewTextInput="txtCodigoPrestador_PreviewTextInput"                                                                    
+                                     />
+
+                            <Label Grid.Row="0" 
+                                   Grid.Column="1"
+                                   Grid.ColumnSpan="3"
+                                   Content="Nome do Prestador de Serviço"
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Center" 
+                                   Margin="2,10,2,0"
+                                   Style="{StaticResource fonte}"/>
+
+                            <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                     Grid.Row="1"
+                                     Grid.Column="1"
+                                     Grid.ColumnSpan="4"
+                                     x:Name="txtNomePrestador" 
+                                     Height="30"
+                                     Width="396" 
+                                     HorizontalAlignment="Left"
+                                     VerticalAlignment="Top"
+                                     Margin="2,0,2,0"
+                                     TabIndex="1" 
+                                     MaxLength="50"
+                                     Validation.Error="Validation_Error"
+                                     Text="{Binding UpdateSourceTrigger=PropertyChanged, Path=nomePrestador,
+                                     ValidatesOnDataErrors=true, NotifyOnValidationError=true}"></TextBox>
+
+                            <Label Grid.Row="0"
+                                   Grid.Column="5"
+                                   Grid.ColumnSpan="7"
+                                   Content="Documento"
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Top" 
+                                   Margin="2,10,0,0"/>
+                            <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                     Grid.Row="1"
+                                     Grid.Column="5"
+                                     Grid.ColumnSpan="4"
+                                     x:Name="txtDocumento" 
+                                     Height="30"
+                                     Width="296" 
+                                     HorizontalAlignment="Left"
+                                     VerticalAlignment="Top"
+                                     Margin="2,0,2,0"
+                                     TabIndex="2" 
+                                     MaxLength="18" 
+                                     PreviewTextInput="txtDocumento_PreviewTextInput" 
+                                     KeyDown="txtDocumento_KeyDown"
+                                     Validation.Error="Validation_Error"
+                                     Text="{Binding UpdateSourceTrigger=PropertyChanged, Path=documento,
+                                     ValidatesOnDataErrors=true, NotifyOnValidationError=true}"></TextBox>
+
+                            <Label Grid.Row="2" 
+                                   Grid.Column="0"
+                                   Content="Email"
+                                   Margin="2,1,0,0"/>
+                            <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                     Grid.Row="3" 
+                                     Grid.Column="0"
+                                     Grid.ColumnSpan="5"
+                                     x:Name="txtEmailPrestador" 
+                                     Width="296"
+                                     Height="30"
+                                     HorizontalAlignment="Left"
+                                     VerticalAlignment="Top" 
+                                     Margin="2,0,2,0" 
+                                     TabIndex="3" 
+                                     MaxLength="50"
+                                     Validation.Error="Validation_Error"
+                                     Text="{Binding UpdateSourceTrigger=PropertyChanged, Path=email,
+                                     ValidatesOnDataErrors=true, NotifyOnValidationError=true}"/>
+
+                            <Label Grid.Row="2"
+                                   Grid.Column="3"
+                                   Content="Cidade"
+                                   HorizontalAlignment="Left" 
+                                   VerticalAlignment="Top"
+                                   Margin="2,0,0,0"/>
+                            <TextBox Template="{StaticResource TextBoxArredondado}"
+                                     Grid.Row="3"
+                                     Grid.Column="3"
+                                     Grid.ColumnSpan="7" 
+                                     x:Name="txtCidadePrestador"
+                                     Height="30"
+                                     Width="196" 
+                                     HorizontalAlignment="Left" 
+                                     VerticalAlignment="Top"
+                                     Margin="2,0,2,0" 
+                                     TabIndex="4"
+                                     MaxLength="50"
+                                     Validation.Error="Validation_Error"
+                                     Text="{Binding UpdateSourceTrigger=PropertyChanged, Path=cidade,
+                                     ValidatesOnDataErrors=true, NotifyOnValidationError=true}"/>
+                            <Label Grid.Row="2"
+                                   Grid.Column="5"
+                                   Content="Bairro"
+                                   HorizontalAlignment="Left" 
+                                   VerticalAlignment="Top"
+                                   Margin="2,0,0,0"/>
+                            <TextBox Template="{StaticResource TextBoxArredondado}"
+                                     Grid.Row="2"
+                                     Grid.Column="5"
+                                    Grid.ColumnSpan="3"
+                                     x:Name="txtBairroPrestador"
+                                     Height="30"
+                                     Width="296" 
+                                     HorizontalAlignment="Left" 
+                                     VerticalAlignment="Top"
+                                     Margin="7,30,0,0" 
+                                     TabIndex="5"
+                                     MaxLength="50"
+                                     Grid.RowSpan="2"
+                                     Validation.Error="Validation_Error"
+                                     Text="{Binding UpdateSourceTrigger=PropertyChanged, Path=bairro,
+                                     ValidatesOnDataErrors=true, NotifyOnValidationError=true}"/>
+
+                            <Label Grid.Row="4"
+                                   Grid.Column="0" 
+                                   Content="Endereço"
+                                   Margin="2,0,0,0"/>
+                            <TextBox x:Name="txtEnderecoPrestador" 
+                                      Grid.Row="5" 
+                                      Grid.Column="0" 
+                                      Grid.ColumnSpan="7"
+                                      Height="30" 
+                                      Width="396"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Top"
+                                      Margin="2,0,2,0"
+                                      Template="{StaticResource TextBoxArredondado}"
+                                      TabIndex="6"
+                                     MaxLength="100"
+                                     Validation.Error="Validation_Error"
+                                     Text="{Binding UpdateSourceTrigger=PropertyChanged, Path=logradouro,
+                                     ValidatesOnDataErrors=true, NotifyOnValidationError=true}"/>
+
+                            <Label Grid.Row="4"
+                                   Grid.Column="4" 
+                                   Grid.ColumnSpan="4"
+                                   Content="Telefone"
+                                   Margin="2,0,0,0" />
+                            <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                     x:Name="txtTelefonePrestador"
+                                     Grid.Row="5"
+                                     Grid.Column="4"
+                                     Grid.ColumnSpan="4"
+                                     Height="30" 
+                                     Width="196"
+                                     HorizontalAlignment="Left" 
+                                     VerticalAlignment="Top" 
+                                     Margin="2,0,2,0" 
+                                     TabIndex="7"
+                                     MaxLength="13" 
+                                     KeyDown="txtTelefonePrestador_KeyDown" 
+                                     PreviewTextInput="txtTelefonePrestador_PreviewTextInput"
+                                     Validation.Error="Validation_Error"
+                                     Text="{Binding UpdateSourceTrigger=PropertyChanged, Path=telefone,
+                                     ValidatesOnDataErrors=true, NotifyOnValidationError=true}"/>
+                            <Label Content="Estado"
+                                   Grid.Row="6"  
+                                   Grid.Column="0"  
+                                   Height="30"
+                                   VerticalAlignment="Top" 
+                                   Width="auto" 
+                                   Margin="2,0,0,0" />
+                            <ComboBox Style="{StaticResource comboEstilo}"
+                                      x:Name="cboEstadoPrestador" 
+                                      Grid.Row="7" 
+                                      Grid.Column="0" 
+                                      Grid.ColumnSpan="3" 
+                                      Height="30" 
+                                      Width="296" 
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Top" 
+                                      Margin="2,0,2,0" 
+                                      TabIndex="9" 
+                                      Validation.Error="Validation_Error"
+                                     Text="{Binding UpdateSourceTrigger=PropertyChanged, Path=estado,
+                                     ValidatesOnDataErrors=true, NotifyOnValidationError=true}"/>
+
+                            <Label Grid.Row="4"
+                                   Grid.Column="6" 
+                                   Grid.ColumnSpan="4"
+                                   Content="Celular"
+                                   Margin="2,0,0,0" />
+                            <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                     x:Name="txtCelularPrestador"
+                                     Grid.Row="5"
+                                     Grid.Column="6"
+                                     Grid.ColumnSpan="4"
+                                     Height="30" 
+                                     Width="196"
+                                     HorizontalAlignment="Left" 
+                                     VerticalAlignment="Top" 
+                                     Margin="2,0,2,0" 
+                                     TabIndex="8" MaxLength="14" PreviewTextInput="txtCelularPrestador_PreviewTextInput" KeyDown="txtCelularPrestador_KeyDown" />
+                            <!--<GroupBox Header="Foto"
+                                      Grid.Row="0" 
+                                      Grid.Column="7"
+                                      Grid.ColumnSpan="6"
+                                      Grid.RowSpan="7"
+                                      HorizontalAlignment="Right" 
+                                      VerticalAlignment="Top" 
+                                      Height="200" 
+                                      Width="145" 
+                                      Margin="1,0,2,0">
+                                <StackPanel Height="170"
+                                            Width="auto" 
+                                            Margin="0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top">
+                                    <Image x:Name="ImagemVisualiza" 
+                                           Height="130" 
+                                           Width="auto"
+                                           Margin="0"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Top" />
+                                    <Button Style="{StaticResource botaoEstilizado}"
+                                            x:Name="btnProcurar" 
+                                            Content="Carregar Imagem"
+                                            DockPanel.Dock="Bottom" 
+                                            Width="120"
+                                            Height="30" 
+                                            HorizontalAlignment="Center" 
+                                            VerticalAlignment="Bottom" 
+                                             
+                                            TabIndex="11" 
+                                            Margin="5"  />
+                                </StackPanel>
+
+                            </GroupBox>-->
+                            <GroupBox Header="Ativo ?"
+                                      Grid.Column="3"
+                                      Grid.ColumnSpan="4"
+                                      Grid.Row="6" 
+                                      Grid.RowSpan="4" 
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Top"
+                                      Height="70" 
+                                      Margin="32,0,2,2">
+                                <StackPanel Height="40" 
+                                            
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top">
+                                    <RadioButton  GroupName="ativo"
+                                                  x:Name="rdbAtivo"
+                                                  Content="Ativo" 
+                                                  IsChecked="True"
+                                                  TabIndex="10" />
+                                    <RadioButton GroupName="ativo"
+                                                 x:Name="rdbInativo"
+                                                 Content="Inativo"
+                                                 TabIndex="11"  />
+                                </StackPanel>
+                            </GroupBox>
+                        </Grid>
+                    </GroupBox>
+
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+    </Grid>
+
+</Window>

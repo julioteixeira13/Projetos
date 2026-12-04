@@ -1,0 +1,242 @@
+﻿<Window x:Class="PanificaSoft.View.FrmConsultarProduto"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        Title="Produto"  Height="510" 
+        Width="1050" 
+       Background="{DynamicResource gradienteJanela}"
+        WindowStartupLocation="CenterOwner"
+        
+        FocusManager.FocusedElement="{Binding ElementName=txtDescricaoConsultar}" Loaded="Window_Loaded" ResizeMode="CanMinimize"  >
+
+    <Window.Resources>
+
+        <Style x:Key="fonte" TargetType="Label">
+            <Setter  Property="FontSize" Value="15"/>
+        </Style>
+        <LinearGradientBrush x:Key="gradienteJanela" EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="SteelBlue" Offset="1" />
+            <GradientStop Color="LightSteelBlue" Offset="0" />
+            <!--<GradientStop Color="White" Offset="1" />-->
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="gradiente" EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="White" Offset="1" />
+            <GradientStop Color="LightSteelBlue" Offset="0" />
+            <GradientStop Color="White" Offset="1" />
+        </LinearGradientBrush>
+
+    </Window.Resources>
+
+    <Grid ShowGridLines="True">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <TabControl Height="450"
+                    Width="990" 
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top" 
+                    Grid.Row="1"
+                    Margin="4">
+            <TabItem Header="Pesquisar/Localizar"
+                     Background="SteelBlue" 
+                     Style="{StaticResource tabPersonalizado}">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="100"/>
+
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Row="1"
+                                Grid.Column="4"
+                                Grid.ColumnSpan="6"
+                                Grid.RowSpan="3"
+                                Style="{StaticResource botaoEstilizado}"                             
+                                Height="50"
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left"  
+                                Margin="5,12,0,0" 
+                                TabIndex="5"
+                                x:Name="btnSelecionarProduto" Click="btnSelecionarProduto_Click" >
+
+                        <DockPanel>
+                            <Label HorizontalAlignment="Center"
+                                       DockPanel.Dock="Right"
+                                       Content="Selecionar"/>
+                            <Image Source="/Images/Search.png"
+                                       Width="12" 
+                                       Height="12"/>
+                        </DockPanel>
+                    </Button>
+
+                    <Button Grid.Row="1"
+                                Grid.Column="5"
+                                Grid.ColumnSpan="6"
+                                Grid.RowSpan="3"
+                                Style="{StaticResource botaoEstilizado}"                             
+                                Height="50"
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left"  
+                                Margin="5,12,0,0" 
+                                TabIndex="0"
+                                x:Name="btnConsultarProduto" Click="btnConsultarProduto_Click">
+
+                        <DockPanel>
+                            <Label HorizontalAlignment="Center"
+                                       DockPanel.Dock="Right"
+                                       Content="Consultar Todos"/>
+                            <Image Source="/Images/Search.png"
+                                       Width="32" 
+                                       Height="32"/>
+                        </DockPanel>
+                    </Button>
+                    <Button Grid.Row="1"
+                                Grid.Column="6"
+                                Grid.ColumnSpan="6"
+                                Grid.RowSpan="3"
+                                Style="{StaticResource botaoEstilizado}"
+                              
+                                Height="50"
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left"  
+                                Margin="80,12,0,0" 
+                                TabIndex="3"
+                                x:Name="btnConsultarProdutoPorCodigoNome" Click="btnConsultarProdutoPorCodigoNome_Click"
+                                >
+                        <DockPanel>
+                            <Label HorizontalAlignment="Center"
+                                       DockPanel.Dock="Right"
+                                       Content="Filtrar Produto"/>
+                            <Image Source="/Images/Search.png"
+                                       Width="32" 
+                                       Height="32"/>
+                        </DockPanel>
+                    </Button>
+                    <Button Grid.Row="1"
+                                Grid.Column="8"
+                               Grid.ColumnSpan="9"
+                                Grid.RowSpan="3"
+                                Style="{StaticResource botaoEstilizado}"                             
+                                Height="50"
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left"  
+                                Margin="40,12,0,0" 
+                                TabIndex="4"
+                                x:Name="btnConsultarAtivo" Click="btnConsultarAtivo_Click"  >
+
+                        <DockPanel>
+                            <Label HorizontalAlignment="Center"
+                                       DockPanel.Dock="Right"
+                                       Content="Filtrar Ativo"/>
+                            <Image Source="/Images/Search.png"
+                                       Width="32" 
+                                       Height="32"/>
+                        </DockPanel>
+                    </Button>
+                    <Label x:Name="lblCodigoConsultar"
+                                   Grid.Row="1"
+                                   Grid.Column="0" 
+                                   Content="Código" 
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Top" 
+                                   Margin="2,1,0,0"/>
+                    <TextBox Template="{StaticResource TextBoxArredondado}"
+                                     Grid.Row="2"
+                                     Grid.Column="0" 
+                                     x:Name="txtCodigoConsultar"
+                                     Height="30" 
+                                     Width="99"
+                                     HorizontalAlignment="Left"
+                                     VerticalAlignment="Top" 
+                                     Margin="2,0,0,0"
+                                     TabIndex="1"/>
+                    <Label Grid.Row="1"  
+                                   Grid.Column="1" 
+                                   Content="Descrição"
+                                   VerticalAlignment="Top" 
+                                   HorizontalAlignment="Left" 
+                                   Margin="2,1,0,0"/>
+                    <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                     Grid.Row="2" 
+                                     Grid.Column="1"
+                                     Grid.ColumnSpan="4" 
+                                     x:Name="txtDescricaoConsultar" 
+                                     Height="30"
+                                     Width="296"
+                                     Margin="2,0,2,0" 
+                                     HorizontalAlignment="Left"
+                                     VerticalAlignment="Top"
+                                     TabIndex="2" />
+
+                    <DataGrid  x:Name="dgProdutoConsultar" 
+                               Grid.Row="3"
+                               Grid.Column="0"
+                               Grid.ColumnSpan="10"  
+                               Width="966" 
+                               Height="330"
+                               VerticalAlignment="Top"
+                               HorizontalAlignment="Left"
+                               CanUserDeleteRows="False" 
+                               Margin="5,15,5,5"  
+                               MinRowHeight="25"
+                               AutoGenerateColumns="False" 
+                               IsReadOnly="True"
+                               CanUserResizeColumns="True" 
+                               HorizontalContentAlignment="Center"
+                               RowHeaderWidth="0"
+                               AlternatingRowBackground="{StaticResource gradiente}"
+                               Style="{StaticResource dgPersonalizado}">
+                        <DataGrid.Columns >
+                            <DataGridTextColumn Header="Código" 
+                                                Binding="{Binding IDProduto}"
+                                                Width="70"  />
+                            <DataGridTextColumn Header="Código de Barras" 
+                                                Binding="{Binding CodigoBarras}" 
+                                                Width="125" />
+                            <DataGridTextColumn Header="Descrição" 
+                                                Binding="{Binding DescricaoProduto}" 
+                                                Width="140" />
+                            <DataGridTextColumn Header="Data" Binding="{Binding DataCadastro}"
+                                                Width="80"/>
+                            <DataGridTextColumn Header="Fabricante" Binding="{Binding Fabricante }"
+                                                Width="100" />
+                            <DataGridTextColumn Header="Marca" Binding="{Binding Marca}" 
+                                                Width="80"/>
+                            <DataGridTextColumn Header="Preço Compra" Binding="{Binding PrecoCompra }"
+                                                Width="90" />                        
+                            <DataGridTextColumn Header="Categoria"  Binding="{Binding NomeCategoria }"
+                                                Width="100" />
+                            <DataGridTextColumn Header="Unid. de Medida"  Binding="{Binding TipoUnidadeMedida }"
+                                                Width="100" />
+                            <DataGridCheckBoxColumn  Header="Ativo" Binding="{Binding AtivoProduto }"
+                                                     Width="60" />
+
+
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+    </Grid>
+</Window>

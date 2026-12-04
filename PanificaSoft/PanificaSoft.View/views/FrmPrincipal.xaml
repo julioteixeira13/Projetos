@@ -1,0 +1,447 @@
+﻿<Window x:Class="PanificaSoft.View.FrmPrincipal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sistema de Gestão de Padarias" 
+        Height="600" 
+        Width="800" 
+        Background="#FF9FBFD8" 
+        HorizontalAlignment="Left"
+        WindowState="Maximized" 
+        MinHeight="400" 
+        MinWidth="400" 
+        Icon="/PanificaSoft.View;component/Images/logo.png"
+        Loaded="FrmMenu_Loaded" 
+        KeyUp="Window_KeyUp" 
+        KeyDown="Window_KeyDown" >
+    <Window.Resources>
+        <Style x:Key="estilo" TargetType="MenuItem">
+            <Setter Property="FontSize" Value="20"></Setter>
+            <Setter Property="Foreground" Value="Red"></Setter>
+            <Setter Property="BorderThickness" Value="3"></Setter>
+        </Style>
+      
+        <Style x:Key="menuItemHover" TargetType="MenuItem">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground"  Value="Black" />
+                    <Setter Property="Background" Value="White"/>
+               </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="menuHover" TargetType="Menu">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground"  Value="Black" />
+                    <Setter Property="Background" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="botaoHover" TargetType="Button">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background"  Value="#FFD9EAF9" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <LinearGradientBrush x:Key="menuGradiente" EndPoint="0,1" StartPoint="0,0">
+            <GradientStop Color="#FF3A60AD" Offset="0.528"/>
+            <GradientStop Color="#FF6A85D8" Offset="0.01"/>
+            <GradientStop Color="#FF3464C4" Offset="1"/>
+            <GradientStop Color="#FF202E7E" Offset="1"/>
+        </LinearGradientBrush>
+
+    </Window.Resources>
+
+    <Grid ShowGridLines="False">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Menu Grid.Row="1" FontSize="20" FontWeight="Bold" Foreground="White" Style="{StaticResource menuHover}" Background="{StaticResource menuGradiente}" >
+            <Menu.BitmapEffect>
+                <DropShadowBitmapEffect />
+            </Menu.BitmapEffect>
+            <MenuItem Name="menuCadastro" Header="Cadastros"  Width="171"   >
+                <MenuItem.Icon>
+                    <Image Source="/Images/cadastro.png" Stretch="Fill" >
+
+                    </Image>
+                </MenuItem.Icon>
+
+                <MenuItem x:Name="menuFuncionario" Header="Funcionário" Click="menuFuncionario_Click" Background="{StaticResource menuGradiente}"   InputGestureText="ctrl+f">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/user.png"></Image>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuEquipamento" Header="Equipamento" Background="{StaticResource menuGradiente}" Style="{StaticResource menuItemHover}" Click="menuEquipamento_Click"   InputGestureText="ctrl+e">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/equipamento.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="menuFornecedor" Header="_Fornecedor" Background="{StaticResource menuGradiente}" Click="menuFornecedor_Click"   InputGestureText="ctrl+l">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/fornecedor.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuProduto" Header="Produto" Click="menuProduto_Click" InputGestureText="ctrl+o" Background="{StaticResource menuGradiente}">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/produto.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuCategoria" Header="Categoria" Background="{StaticResource menuGradiente}" Click="menuCategoria_Click"   InputGestureText="ctrl+b">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/categoria.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuPerfil" Header="Perfil" Background="{StaticResource menuGradiente}" Click="menuPerfil_Click"   InputGestureText="ctrl+q">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/login.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+
+                <MenuItem x:Name="menuUsuario" Header="Usuário" Background="{StaticResource menuGradiente}" Click="menuUsuario_Click" InputGestureText="ctrl+u">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/user.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuPermissao" Header="Permissão Usuário" Background="{StaticResource menuGradiente}" Click="menuPermissao_Click"  InputGestureText="ctrl+y">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/user_permissao.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuPrestadorServico" Header="Prestador de Serviço" Background="{StaticResource menuGradiente}" Click="menuPrestadorServico_Click"  InputGestureText="ctrl+w">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/emblem_work.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuPrecoVenda" Header="Reajustar Preço" Background="{StaticResource menuGradiente}" Click="menuPrecoVenda_Click"  InputGestureText="ctrl+t" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/reajuste_preco.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuAlterarSenhaUsuario" Header="Alterar Senha" Background="{StaticResource menuGradiente}"  InputGestureText="ctrl+r" Click="menuAlterarSenhaUsuario_Click" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/barcode.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <!--<MenuItem x:Name="menuGeradorCodigoBarras" Header="Gerar Cód. de Barras" Background="{StaticResource menuGradiente}" Click="menuGeradorCodigoBarras_Click"  InputGestureText="ctrl+r" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/barcode.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>-->
+            </MenuItem>
+            <MenuItem x:Name="menuMovimentacao" Header="Movimentação" Foreground="white" >
+
+                <MenuItem.Icon>
+                    <Image Source="/Images/movimentacao.png" Stretch="Fill"></Image>
+                </MenuItem.Icon>
+                <MenuItem x:Name="menuEntradaProduto" Header="Entrada de Produto" BorderBrush="Blue" Background="{StaticResource menuGradiente}" Click="menuEntradaProduto_Click"  InputGestureText="f1">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/entrada.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuSaidaProduto" Header="Saída de Produto" Background="{StaticResource menuGradiente}" Click="menuSaidaProduto_Click"   InputGestureText="f2">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/saida.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuOrdemServico" Header="Ordem de Serviço" Background="{StaticResource menuGradiente}" Click="menuOrdemServico_Click"  InputGestureText="f3">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/ordemServico.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem x:Name="menuConsulta" Header="Consulta" Foreground="White" >
+
+                <MenuItem.Icon>
+                    <Image Source="/Images/Search.png" Stretch="Fill"></Image>
+                </MenuItem.Icon>
+                <MenuItem x:Name="menuConsultaEstoque" Header="Estoque" BorderBrush="Blue" Background="{StaticResource menuGradiente}" Click="menuConsultaEstoque_Click">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/entrada.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuConsultaMovimentacaoEstoque" Header="Movimentação de Estoque" Background="{StaticResource menuGradiente}" Click="menuConsultaMovimentacaoEstoque_Click">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/saida.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuConsultaResuprimento" Header="Ressuprimento de Produto" Background="{StaticResource menuGradiente}" Click="menuConsultaResuprimento_Click">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/produto.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuConsultaEntradaProduto" Header="Entrada de Produto" Background="{StaticResource menuGradiente}" Click="menuConsultaEntradaProduto_Click" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/entrada.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuConsultaEquipamento" Header="Equipamento" Background="{StaticResource menuGradiente}" Click="menuConsultaEquipamento_Click" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/equipamento.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuConsultaFornecedor" Header="Fornecedor" Background="{StaticResource menuGradiente}" Click="menuConsultaFornecedor_Click" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/fornecedor.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuConsultaFuncionario" Header="Funcionário" Background="{StaticResource menuGradiente}" Click="menuConsultaFuncionario_Click" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/user.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuConsultaOrdemServico" Header="Ordem de Serviço" Background="{StaticResource menuGradiente}" Click="menuConsultaOrdemServico_Click" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/ordemServico.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuConsultaPermissaoUsuario" Header="Permissão de Usuário" Background="{StaticResource menuGradiente}" Click="menuConsultaPermissaoUsuario_Click" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/user_permissao.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuConsultaPrestadorServico" Header="Prestador de Serviço" Background="{StaticResource menuGradiente}" Click="menuConsultaPrestadorServico_Click" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/emblem_work.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuConsultaProduto" Header="Produto" Background="{StaticResource menuGradiente}" Click="menuConsultaProduto_Click" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/produto.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuConsultaSaidaProduto" Header="Saída de Produto" Background="{StaticResource menuGradiente}" Click="menuConsultaSaidaProduto_Click" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/saida.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Relatórios" >
+                <MenuItem.Icon>
+                    <Image Source="/Images/Bar Chart.png"></Image>
+                </MenuItem.Icon>
+                <MenuItem x:Name="menuRelatorioQtdEstoque" Header="Quantidade Estocada" Background="{StaticResource menuGradiente}" Click="menuRelatorioQtdEstoque_Click">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/movimentacao.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuRelatorioSaidaProduto" Header="Saída de Produto" Background="{StaticResource menuGradiente}" Click="menuRelatorioSaidaProduto_Click">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/saida.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuRelatorioEntradaProduto" Header="Entrada de Produto" Background="{StaticResource menuGradiente}" Click="menuRelatorioEntradaProduto_Click" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/entrada.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuRelatorioOrdemServico" Header="Ordem de Serviço" Background="{StaticResource menuGradiente}" Click="menuRelatorioOrdemServico_Click"  >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/ordemServico.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+                <MenuItem x:Name="menuRelatorioFornecedor" Header="Fornecedor" Background="{StaticResource menuGradiente}" Click="menuRelatorioFornecedor_Click" >
+                    <MenuItem.Icon>
+                        <Image Source="/Images/fornecedor.png"/>
+                    </MenuItem.Icon>
+                    <MenuItem.BitmapEffect>
+                        <DropShadowBitmapEffect></DropShadowBitmapEffect>
+                    </MenuItem.BitmapEffect>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem x:Name="menuAjuda" Header="Ajuda" Foreground="White" Background="{StaticResource menuGradiente}" Click="menuAjuda_Click" >
+                <MenuItem.Icon>
+                    <Image Source="/Images/ajuda.png"/>
+                </MenuItem.Icon>
+              
+            </MenuItem>
+
+        </Menu>
+
+        <!--<Expander Grid.Row="2">-->
+        <StackPanel Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,6,0,2"  Background="#FFD9EAF9" >
+            <StackPanel.BitmapEffect>
+                <DropShadowBitmapEffect/>
+            </StackPanel.BitmapEffect>
+            <Button Name="btnSaidaProduto"  Background="#FF4682B3" Click="btnSaidaProduto_Click">
+                <DockPanel >
+                    <Label HorizontalAlignment="Center" DockPanel.Dock="Bottom" Content="Registra Saída" ></Label>
+                    <Image Source="/Images/saida.png" Width="64" Height="64"></Image>
+                </DockPanel>
+            </Button>
+            <Button Name="btnEntradaProduto" Background="#FF4682B3" Click="btnEntradaProduto_Click">
+                <DockPanel>
+                    <Label HorizontalAlignment="Center" DockPanel.Dock="Bottom" Content="Registrar Entrada"></Label>
+                    <Image Source="/Images/entrada.png" Width="64" Height="64"></Image>
+                </DockPanel>
+            </Button>
+            <Button  x:Name="btnProduto" Background="#FF4682B3" Click="btnProduto_Click" >
+                <DockPanel>
+                    <Label HorizontalAlignment="Center" DockPanel.Dock="Bottom" Content="Produto"></Label>
+                    <Image Source="/Images/produto.png" Width="64" Height="64"></Image>
+                </DockPanel>
+            </Button>
+            <Button  Background="#FF4682B3" x:Name="btnFornecedor" Click="btnFornecedor_Click">
+                <DockPanel>
+                    <Label HorizontalAlignment="Center" DockPanel.Dock="Bottom" Content="Fornecedor"></Label>
+                    <Image Source="/Images/fornecedor.png" Width="64" Height="64"></Image>
+                </DockPanel>
+            </Button>
+            <Button x:Name="btnFuncionario" Background="#FF4682B3" Click="btnFuncionario_Click" >
+                <DockPanel>
+                    <Label HorizontalAlignment="Center" DockPanel.Dock="Bottom" Content="Funcionário"></Label>
+                    <Image Source="/Images/user.png" Width="64" Height="64"></Image>
+                </DockPanel>
+            </Button>
+        </StackPanel>
+        <!--</Expander>-->
+        <StackPanel HorizontalAlignment="Right"  VerticalAlignment="Top" Grid.Row="2" Grid.Column="1" Margin="0,6,2,2"  Background="#FFD9EAF9" >
+            <StackPanel.BitmapEffect>
+                <DropShadowBitmapEffect/>
+            </StackPanel.BitmapEffect>
+            <Button Background="#FF4682B3" Name="btnUsuario" Click="btnUsuario_Click"  >
+                <DockPanel>
+                    <Label HorizontalAlignment="Center" DockPanel.Dock="Bottom" Content="Usuário"></Label>
+                    <Image Source="/Images/usuario.png" Width="64" Height="64"></Image>
+                </DockPanel>
+            </Button>
+            <Button   Background="#FF4682B3" Name="btnEquipamento" Click="btnEquipamento_Click" >
+                <DockPanel>
+                    <Label HorizontalAlignment="Center" DockPanel.Dock="Bottom" Content="Equipamento"></Label>
+                    <Image Source="/Images/equipamento.png" Width="64" Height="64"></Image>
+                </DockPanel>
+            </Button>
+            <Button  Background="#FF4682B3" Name="btnOrdemServico" Click="btnOrdemServico_Click">
+                <DockPanel>
+                    <Label HorizontalAlignment="Center" DockPanel.Dock="Bottom" Content="Ordem Serviço"></Label>
+                    <Image Source="/Images/ordemServico.png" Width="64" Height="64"></Image>
+                </DockPanel>
+            </Button>
+            <Button  Background="#FF4682B3" Name="btnPermissaoUsuario" Click="btnPermissaoUsuario_Click">
+                <DockPanel>
+                    <Label HorizontalAlignment="Center" DockPanel.Dock="Bottom" Content="Permissão Usuário"></Label>
+                    <Image Source="/Images/user_permissao.png" Width="64" Height="64"></Image>
+                </DockPanel>
+            </Button>
+            <Button Background="#FF4682B3" x:Name="btnSairDoSistema" Click="btnSairDoSistema_Click">
+                <DockPanel>
+                    <Label HorizontalAlignment="Center" DockPanel.Dock="Bottom" Content="Sair"></Label>
+                    <Image Source="/Images/exit.png" Width="64" Height="64"></Image>
+                </DockPanel>
+            </Button>
+            
+        </StackPanel>
+        <StackPanel Grid.Row="4" Margin="5,150,0,0" >
+            <TextBlock FontSize="13">Funcionário ctrl+F   |  Usuário ctrl+U | Permissão ctrl+Y | 
+            Produto ctrl+O | Fornecedor ctrl+L | Entrada de Produto F1 | Saída de Produto F2 | Ordem de Serviço F3 |
+            Equipamento ctrl+E | Categoria ctrl+B | Reajustar Preço ctrl+T</TextBlock>
+            <TextBlock></TextBlock>
+        </StackPanel>
+        <StackPanel Grid.Row="3" Grid.Column="1" VerticalAlignment="Bottom" Margin="2,2,2,3" Background="#FFD9EAF9">
+            <StatusBar Background="{StaticResource menuGradiente}">
+                <StatusBarItem x:Name="sbiUsuariologado" Content="Usuário Logado: " HorizontalAlignment="Center" Foreground="White" FontSize="15"></StatusBarItem>
+                <Separator/>
+                <StatusBarItem Content="Panifica Soft 1.0" HorizontalAlignment="Center" HorizontalContentAlignment="Center" Foreground="White"  FontSize="15"  ></StatusBarItem>
+                <Separator/>
+                <StatusBarItem x:Name="sbiDataAtual" HorizontalAlignment="Right"  Foreground="White"  FontSize="15"></StatusBarItem>
+            </StatusBar>
+        </StackPanel>
+    </Grid>
+</Window>

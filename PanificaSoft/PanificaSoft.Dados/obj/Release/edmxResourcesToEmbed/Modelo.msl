@@ -1,0 +1,540 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="PanificaModelStoreContainer" CdmEntityContainer="PanificaEntities">
+    <EntitySetMapping Name="Categoria">
+      <EntityTypeMapping TypeName="PanificaModel.Categoria">
+        <MappingFragment StoreEntitySet="Categoria">
+          <ScalarProperty Name="IDCategoria" ColumnName="IDCategoria" />
+          <ScalarProperty Name="DataCategoria" ColumnName="DataCategoria" />
+          <ScalarProperty Name="NomeCategoria" ColumnName="NomeCategoria" />
+          <ScalarProperty Name="AtivoCategoria" ColumnName="AtivoCategoria" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Equipamento">
+      <EntityTypeMapping TypeName="PanificaModel.Equipamento">
+        <MappingFragment StoreEntitySet="Equipamento">
+          <ScalarProperty Name="IDEquipamento" ColumnName="IDEquipamento" />
+          <ScalarProperty Name="DataCadastroEquipamento" ColumnName="DataCadastroEquipamento" />
+          <ScalarProperty Name="NomeEquipamento" ColumnName="NomeEquipamento" />
+          <ScalarProperty Name="DataAquisicao" ColumnName="DataAquisicao" />
+          <ScalarProperty Name="MarcaEquipamento" ColumnName="MarcaEquipamento" />
+          <ScalarProperty Name="NumeroSerie" ColumnName="NumeroSerie" />
+          <ScalarProperty Name="Observacao" ColumnName="Observacao" />
+          <ScalarProperty Name="AtivoEquipamento" ColumnName="AtivoEquipamento" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Estoque">
+      <EntityTypeMapping TypeName="PanificaModel.Estoque">
+        <MappingFragment StoreEntitySet="Estoque">
+          <ScalarProperty Name="IDEstoque" ColumnName="IDEstoque" />
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="QuantidadeEstocada" ColumnName="QuantidadeEstocada" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EstoqueMovimentado">
+      <EntityTypeMapping TypeName="PanificaModel.EstoqueMovimentado">
+        <MappingFragment StoreEntitySet="EstoqueMovimentado">
+          <ScalarProperty Name="IDEstoqueMovimentado" ColumnName="IDEstoqueMovimentado" />
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="DataHora" ColumnName="DataHora" />
+          <ScalarProperty Name="QuantidadeEstMovimento" ColumnName="QuantidadeEstMovimento" />
+          <ScalarProperty Name="EntrouSaiu" ColumnName="EntrouSaiu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Fornecedor">
+      <EntityTypeMapping TypeName="PanificaModel.Fornecedor">
+        <MappingFragment StoreEntitySet="Fornecedor">
+          <ScalarProperty Name="IDFornecedor" ColumnName="IDFornecedor" />
+          <ScalarProperty Name="DataCadastroFornecedor" ColumnName="DataCadastroFornecedor" />
+          <ScalarProperty Name="RazaoSocial" ColumnName="RazaoSocial" />
+          <ScalarProperty Name="NomeFantasia" ColumnName="NomeFantasia" />
+          <ScalarProperty Name="Cnpj" ColumnName="Cnpj" />
+          <ScalarProperty Name="Representante" ColumnName="Representante" />
+          <ScalarProperty Name="Site" ColumnName="Site" />
+          <ScalarProperty Name="AtivoFornecedor" ColumnName="AtivoFornecedor" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Logradouro" ColumnName="Logradouro" />
+          <ScalarProperty Name="Bairro" ColumnName="Bairro" />
+          <ScalarProperty Name="Cidade" ColumnName="Cidade" />
+          <ScalarProperty Name="Telefone" ColumnName="Telefone" />
+          <ScalarProperty Name="Celular" ColumnName="Celular" />
+          <ScalarProperty Name="Estado" ColumnName="Estado" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Funcionario">
+      <EntityTypeMapping TypeName="PanificaModel.Funcionario">
+        <MappingFragment StoreEntitySet="Funcionario">
+          <ScalarProperty Name="IDFuncionario" ColumnName="IDFuncionario" />
+          <ScalarProperty Name="Nome" ColumnName="Nome" />
+          <ScalarProperty Name="DataCadastroFuncionario" ColumnName="DataCadastroFuncionario" />
+          <ScalarProperty Name="Nascimento" ColumnName="Nascimento" />
+          <ScalarProperty Name="Cpf" ColumnName="Cpf" />
+          <ScalarProperty Name="Rg" ColumnName="Rg" />
+          <ScalarProperty Name="Cargo" ColumnName="Cargo" />
+          <ScalarProperty Name="AtivoFuncionario" ColumnName="AtivoFuncionario" />
+          <ScalarProperty Name="Foto" ColumnName="Foto" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Logradouro" ColumnName="Logradouro" />
+          <ScalarProperty Name="Bairro" ColumnName="Bairro" />
+          <ScalarProperty Name="Cidade" ColumnName="Cidade" />
+          <ScalarProperty Name="Telefone" ColumnName="Telefone" />
+          <ScalarProperty Name="Celular" ColumnName="Celular" />
+          <ScalarProperty Name="Estado" ColumnName="Estado" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Operacao">
+      <EntityTypeMapping TypeName="PanificaModel.Operacao">
+        <MappingFragment StoreEntitySet="Operacao">
+          <ScalarProperty Name="IDOperacao" ColumnName="IDOperacao" />
+          <ScalarProperty Name="DataOperacao" ColumnName="DataOperacao" />
+          <ScalarProperty Name="TipoOperacao" ColumnName="TipoOperacao" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="OrdemServico">
+      <EntityTypeMapping TypeName="PanificaModel.OrdemServico">
+        <MappingFragment StoreEntitySet="OrdemServico">
+          <ScalarProperty Name="IDOrdemServico" ColumnName="IDOrdemServico" />
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="IDPrestadorServico" ColumnName="IDPrestadorServico" />
+          <ScalarProperty Name="DataOS" ColumnName="DataOS" />
+          <ScalarProperty Name="EstornoOS" ColumnName="EstornoOS" />
+          <ScalarProperty Name="SituacaoOS" ColumnName="SituacaoOS" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="OrdemServicoItem">
+      <EntityTypeMapping TypeName="PanificaModel.OrdemServicoItem">
+        <MappingFragment StoreEntitySet="OrdemServicoItem">
+          <ScalarProperty Name="IDOrdemServico" ColumnName="IDOrdemServico" />
+          <ScalarProperty Name="IDEquipamento" ColumnName="IDEquipamento" />
+          <ScalarProperty Name="Defeito" ColumnName="Defeito" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Perfil">
+      <EntityTypeMapping TypeName="PanificaModel.Perfil">
+        <MappingFragment StoreEntitySet="Perfil">
+          <ScalarProperty Name="IDPerfil" ColumnName="IDPerfil" />
+          <ScalarProperty Name="DataPerfil" ColumnName="DataPerfil" />
+          <ScalarProperty Name="NomePerfil" ColumnName="NomePerfil" />
+          <ScalarProperty Name="AtivoPerfil" ColumnName="AtivoPerfil" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PermissaoUsuario">
+      <EntityTypeMapping TypeName="PanificaModel.PermissaoUsuario">
+        <MappingFragment StoreEntitySet="PermissaoUsuario">
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="IDPerfil" ColumnName="IDPerfil" />
+          <ScalarProperty Name="DataPermissao" ColumnName="DataPermissao" />
+          <ScalarProperty Name="Incluir" ColumnName="Incluir" />
+          <ScalarProperty Name="Alterar" ColumnName="Alterar" />
+          <ScalarProperty Name="Excluir" ColumnName="Excluir" />
+          <ScalarProperty Name="Consultar" ColumnName="Consultar" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Preco">
+      <EntityTypeMapping TypeName="PanificaModel.Preco">
+        <MappingFragment StoreEntitySet="Preco">
+          <ScalarProperty Name="IDPreco" ColumnName="IDPreco" />
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="PrecoVenda" ColumnName="PrecoVenda" />
+          <ScalarProperty Name="Percentual" ColumnName="Percentual" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PrestadorServico">
+      <EntityTypeMapping TypeName="PanificaModel.PrestadorServico">
+        <MappingFragment StoreEntitySet="PrestadorServico">
+          <ScalarProperty Name="IDPrestadorServico" ColumnName="IDPrestadorServico" />
+          <ScalarProperty Name="NomePrestador" ColumnName="NomePrestador" />
+          <ScalarProperty Name="DataPrestador" ColumnName="DataPrestador" />
+          <ScalarProperty Name="Documento" ColumnName="Documento" />
+          <ScalarProperty Name="Cidade" ColumnName="Cidade" />
+          <ScalarProperty Name="Estado" ColumnName="Estado" />
+          <ScalarProperty Name="Telefone" ColumnName="Telefone" />
+          <ScalarProperty Name="Celular" ColumnName="Celular" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="AtivoPrestador" ColumnName="AtivoPrestador" />
+          <ScalarProperty Name="Bairro" ColumnName="Bairro" />
+          <ScalarProperty Name="Logradouro" ColumnName="Logradouro" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Produto">
+      <EntityTypeMapping TypeName="PanificaModel.Produto">
+        <MappingFragment StoreEntitySet="Produto">
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="DataCadastro" ColumnName="DataCadastro" />
+          <ScalarProperty Name="DescricaoProduto" ColumnName="DescricaoProduto" />
+          <ScalarProperty Name="CodigoBarras" ColumnName="CodigoBarras" />
+          <ScalarProperty Name="Marca" ColumnName="Marca" />
+          <ScalarProperty Name="Fabricante" ColumnName="Fabricante" />
+          <ScalarProperty Name="PrecoCompra" ColumnName="PrecoCompra" />
+          <ScalarProperty Name="AtivoProduto" ColumnName="AtivoProduto" />
+          <ScalarProperty Name="Foto" ColumnName="Foto" />
+          <ScalarProperty Name="IDUnidadeMedida" ColumnName="IDUnidadeMedida" />
+          <ScalarProperty Name="IDCategoria" ColumnName="IDCategoria" />
+          <ScalarProperty Name="EstoqueMinimo" ColumnName="EstoqueMinimo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RegistroEntrada">
+      <EntityTypeMapping TypeName="PanificaModel.RegistroEntrada">
+        <MappingFragment StoreEntitySet="RegistroEntrada">
+          <ScalarProperty Name="IDRegistroEntrada" ColumnName="IDRegistroEntrada" />
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="IDFornecedor" ColumnName="IDFornecedor" />
+          <ScalarProperty Name="DataEntrada" ColumnName="DataEntrada" />
+          <ScalarProperty Name="EstornoEntrada" ColumnName="EstornoEntrada" />
+          <ScalarProperty Name="SituacaoEntrada" ColumnName="SituacaoEntrada" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RegistroEntradaItem">
+      <EntityTypeMapping TypeName="PanificaModel.RegistroEntradaItem">
+        <MappingFragment StoreEntitySet="RegistroEntradaItem">
+          <ScalarProperty Name="IDRegistroEntradaItem" ColumnName="IDRegistroEntradaItem" />
+          <ScalarProperty Name="IDRegistroEntrada" ColumnName="IDRegistroEntrada" />
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="QuantidadeEntrada" ColumnName="QuantidadeEntrada" />
+          <ScalarProperty Name="PrecoEntrada" ColumnName="PrecoEntrada" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RegistroSaida">
+      <EntityTypeMapping TypeName="PanificaModel.RegistroSaida">
+        <MappingFragment StoreEntitySet="RegistroSaida">
+          <ScalarProperty Name="IDRegistroSaida" ColumnName="IDRegistroSaida" />
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="IDOperacao" ColumnName="IDOperacao" />
+          <ScalarProperty Name="DataSaida" ColumnName="DataSaida" />
+          <ScalarProperty Name="EstornoSaida" ColumnName="EstornoSaida" />
+          <ScalarProperty Name="SituacaoSaida" ColumnName="SituacaoSaida" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RegistroSaidaItem">
+      <EntityTypeMapping TypeName="PanificaModel.RegistroSaidaItem">
+        <MappingFragment StoreEntitySet="RegistroSaidaItem">
+          <ScalarProperty Name="IDRegistroSaidaItem" ColumnName="IDRegistroSaidaItem" />
+          <ScalarProperty Name="IDRegistroSaida" ColumnName="IDRegistroSaida" />
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="QuantidadeSaida" ColumnName="QuantidadeSaida" />
+          <ScalarProperty Name="PrecoSaida" ColumnName="PrecoSaida" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sysdiagrams">
+      <EntityTypeMapping TypeName="PanificaModel.sysdiagrams">
+        <MappingFragment StoreEntitySet="sysdiagrams">
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+          <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UnidadeMedida">
+      <EntityTypeMapping TypeName="PanificaModel.UnidadeMedida">
+        <MappingFragment StoreEntitySet="UnidadeMedida">
+          <ScalarProperty Name="IDUnidadeMedida" ColumnName="IDUnidadeMedida" />
+          <ScalarProperty Name="TipoUnidadeMedida" ColumnName="TipoUnidadeMedida" />
+          <ScalarProperty Name="NomeUndMedida" ColumnName="NomeUndMedida" />
+          <ScalarProperty Name="DataUndMedida" ColumnName="DataUndMedida" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Usuario">
+      <EntityTypeMapping TypeName="PanificaModel.Usuario">
+        <MappingFragment StoreEntitySet="Usuario">
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="IDFuncionario" ColumnName="IDFuncionario" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+          <ScalarProperty Name="Senha" ColumnName="Senha" />
+          <ScalarProperty Name="AtivoUsuario" ColumnName="AtivoUsuario" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_EntradaProdutoItem">
+      <EntityTypeMapping TypeName="PanificaModel.View_EntradaProdutoItem">
+        <MappingFragment StoreEntitySet="View_EntradaProdutoItem">
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="QuantidadeEntrada" ColumnName="QuantidadeEntrada" />
+          <ScalarProperty Name="ValorTotal" ColumnName="ValorTotal" />
+          <ScalarProperty Name="IDRegistroEntradaItem" ColumnName="IDRegistroEntradaItem" />
+          <ScalarProperty Name="IDRegistroEntrada" ColumnName="IDRegistroEntrada" />
+          <ScalarProperty Name="PrecoEntrada" ColumnName="PrecoEntrada" />
+          <ScalarProperty Name="DescricaoProduto" ColumnName="DescricaoProduto" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_Estoque">
+      <EntityTypeMapping TypeName="PanificaModel.View_Estoque">
+        <MappingFragment StoreEntitySet="View_Estoque">
+          <ScalarProperty Name="IDEstoque" ColumnName="IDEstoque" />
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="QuantidadeEstocada" ColumnName="QuantidadeEstocada" />
+          <ScalarProperty Name="DescricaoProduto" ColumnName="DescricaoProduto" />
+          <ScalarProperty Name="CodigoBarras" ColumnName="CodigoBarras" />
+          <ScalarProperty Name="Marca" ColumnName="Marca" />
+          <ScalarProperty Name="Fabricante" ColumnName="Fabricante" />
+          <ScalarProperty Name="Foto" ColumnName="Foto" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_EstoqueMovimentado">
+      <EntityTypeMapping TypeName="PanificaModel.View_EstoqueMovimentado">
+        <MappingFragment StoreEntitySet="View_EstoqueMovimentado">
+          <ScalarProperty Name="IDEstoqueMovimentado" ColumnName="IDEstoqueMovimentado" />
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="DataHora" ColumnName="DataHora" />
+          <ScalarProperty Name="QuantidadeEstMovimento" ColumnName="QuantidadeEstMovimento" />
+          <ScalarProperty Name="EntrouSaiu" ColumnName="EntrouSaiu" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+          <ScalarProperty Name="DescricaoProduto" ColumnName="DescricaoProduto" />
+          <ScalarProperty Name="CodigoBarras" ColumnName="CodigoBarras" />
+          <ScalarProperty Name="NomeCategoria" ColumnName="NomeCategoria" />
+          <ScalarProperty Name="TipoUnidadeMedida" ColumnName="TipoUnidadeMedida" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_OrdemServico">
+      <EntityTypeMapping TypeName="PanificaModel.View_OrdemServico">
+        <MappingFragment StoreEntitySet="View_OrdemServico">
+          <ScalarProperty Name="IDOrdemServico" ColumnName="IDOrdemServico" />
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="IDPrestadorServico" ColumnName="IDPrestadorServico" />
+          <ScalarProperty Name="DataOS" ColumnName="DataOS" />
+          <ScalarProperty Name="EstornoOS" ColumnName="EstornoOS" />
+          <ScalarProperty Name="SituacaoOS" ColumnName="SituacaoOS" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+          <ScalarProperty Name="NomePrestador" ColumnName="NomePrestador" />
+          <ScalarProperty Name="Documento" ColumnName="Documento" />
+          <ScalarProperty Name="Cidade" ColumnName="Cidade" />
+          <ScalarProperty Name="Estado" ColumnName="Estado" />
+          <ScalarProperty Name="Telefone" ColumnName="Telefone" />
+          <ScalarProperty Name="Celular" ColumnName="Celular" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Bairro" ColumnName="Bairro" />
+          <ScalarProperty Name="Logradouro" ColumnName="Logradouro" />
+          <ScalarProperty Name="Defeito" ColumnName="Defeito" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_OrdemServicoItem">
+      <EntityTypeMapping TypeName="PanificaModel.View_OrdemServicoItem">
+        <MappingFragment StoreEntitySet="View_OrdemServicoItem">
+          <ScalarProperty Name="IDOrdemServico" ColumnName="IDOrdemServico" />
+          <ScalarProperty Name="IDEquipamento" ColumnName="IDEquipamento" />
+          <ScalarProperty Name="Defeito" ColumnName="Defeito" />
+          <ScalarProperty Name="NomeEquipamento" ColumnName="NomeEquipamento" />
+          <ScalarProperty Name="DataAquisicao" ColumnName="DataAquisicao" />
+          <ScalarProperty Name="MarcaEquipamento" ColumnName="MarcaEquipamento" />
+          <ScalarProperty Name="NumeroSerie" ColumnName="NumeroSerie" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_Permissao">
+      <EntityTypeMapping TypeName="PanificaModel.View_Permissao">
+        <MappingFragment StoreEntitySet="View_Permissao">
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="IDPerfil" ColumnName="IDPerfil" />
+          <ScalarProperty Name="DataPermissao" ColumnName="DataPermissao" />
+          <ScalarProperty Name="Incluir" ColumnName="Incluir" />
+          <ScalarProperty Name="Alterar" ColumnName="Alterar" />
+          <ScalarProperty Name="Excluir" ColumnName="Excluir" />
+          <ScalarProperty Name="Consultar" ColumnName="Consultar" />
+          <ScalarProperty Name="NomePerfil" ColumnName="NomePerfil" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_Produto">
+      <EntityTypeMapping TypeName="PanificaModel.View_Produto">
+        <MappingFragment StoreEntitySet="View_Produto">
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="DataCadastro" ColumnName="DataCadastro" />
+          <ScalarProperty Name="DescricaoProduto" ColumnName="DescricaoProduto" />
+          <ScalarProperty Name="CodigoBarras" ColumnName="CodigoBarras" />
+          <ScalarProperty Name="Marca" ColumnName="Marca" />
+          <ScalarProperty Name="Fabricante" ColumnName="Fabricante" />
+          <ScalarProperty Name="PrecoCompra" ColumnName="PrecoCompra" />
+          <ScalarProperty Name="AtivoProduto" ColumnName="AtivoProduto" />
+          <ScalarProperty Name="Foto" ColumnName="Foto" />
+          <ScalarProperty Name="PrecoVenda" ColumnName="PrecoVenda" />
+          <ScalarProperty Name="NomeCategoria" ColumnName="NomeCategoria" />
+          <ScalarProperty Name="TipoUnidadeMedida" ColumnName="TipoUnidadeMedida" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_RegistroEntrada">
+      <EntityTypeMapping TypeName="PanificaModel.View_RegistroEntrada">
+        <MappingFragment StoreEntitySet="View_RegistroEntrada">
+          <ScalarProperty Name="PrecoEntrada" ColumnName="PrecoEntrada" />
+          <ScalarProperty Name="IDRegistroEntrada" ColumnName="IDRegistroEntrada" />
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="IDFornecedor" ColumnName="IDFornecedor" />
+          <ScalarProperty Name="DataEntrada" ColumnName="DataEntrada" />
+          <ScalarProperty Name="EstornoEntrada" ColumnName="EstornoEntrada" />
+          <ScalarProperty Name="SituacaoEntrada" ColumnName="SituacaoEntrada" />
+          <ScalarProperty Name="RazaoSocial" ColumnName="RazaoSocial" />
+          <ScalarProperty Name="Cnpj" ColumnName="Cnpj" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+          <ScalarProperty Name="QuantidadeEntrada" ColumnName="QuantidadeEntrada" />
+          <ScalarProperty Name="DescricaoProduto" ColumnName="DescricaoProduto" />
+          <ScalarProperty Name="NomeCategoria" ColumnName="NomeCategoria" />
+          <ScalarProperty Name="TipoUnidadeMedida" ColumnName="TipoUnidadeMedida" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_RegistroSaida">
+      <EntityTypeMapping TypeName="PanificaModel.View_RegistroSaida">
+        <MappingFragment StoreEntitySet="View_RegistroSaida">
+          <ScalarProperty Name="PrecoSaida" ColumnName="PrecoSaida" />
+          <ScalarProperty Name="IDRegistroSaida" ColumnName="IDRegistroSaida" />
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="IDOperacao" ColumnName="IDOperacao" />
+          <ScalarProperty Name="DataSaida" ColumnName="DataSaida" />
+          <ScalarProperty Name="EstornoSaida" ColumnName="EstornoSaida" />
+          <ScalarProperty Name="SituacaoSaida" ColumnName="SituacaoSaida" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+          <ScalarProperty Name="TipoOperacao" ColumnName="TipoOperacao" />
+          <ScalarProperty Name="QuantidadeSaida" ColumnName="QuantidadeSaida" />
+          <ScalarProperty Name="DescricaoProduto" ColumnName="DescricaoProduto" />
+          <ScalarProperty Name="NomeCategoria" ColumnName="NomeCategoria" />
+          <ScalarProperty Name="TipoUnidadeMedida" ColumnName="TipoUnidadeMedida" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_RelatorioEntradaProduto">
+      <EntityTypeMapping TypeName="PanificaModel.View_RelatorioEntradaProduto">
+        <MappingFragment StoreEntitySet="View_RelatorioEntradaProduto">
+          <ScalarProperty Name="IDRegistroEntrada" ColumnName="IDRegistroEntrada" />
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="IDFornecedor" ColumnName="IDFornecedor" />
+          <ScalarProperty Name="DataEntrada" ColumnName="DataEntrada" />
+          <ScalarProperty Name="EstornoEntrada" ColumnName="EstornoEntrada" />
+          <ScalarProperty Name="SituacaoEntrada" ColumnName="SituacaoEntrada" />
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="QuantidadeEntrada" ColumnName="QuantidadeEntrada" />
+          <ScalarProperty Name="DescricaoProduto" ColumnName="DescricaoProduto" />
+          <ScalarProperty Name="PrecoCompra" ColumnName="PrecoCompra" />
+          <ScalarProperty Name="NomeCategoria" ColumnName="NomeCategoria" />
+          <ScalarProperty Name="TipoUnidadeMedida" ColumnName="TipoUnidadeMedida" />
+          <ScalarProperty Name="RazaoSocial" ColumnName="RazaoSocial" />
+          <ScalarProperty Name="Cnpj" ColumnName="Cnpj" />
+          <ScalarProperty Name="Celular" ColumnName="Celular" />
+          <ScalarProperty Name="Telefone" ColumnName="Telefone" />
+          <ScalarProperty Name="Logradouro" ColumnName="Logradouro" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+          <ScalarProperty Name="IDRegistroEntradaItem" ColumnName="IDRegistroEntradaItem" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_RelatorioOrdemServico">
+      <EntityTypeMapping TypeName="PanificaModel.View_RelatorioOrdemServico">
+        <MappingFragment StoreEntitySet="View_RelatorioOrdemServico">
+          <ScalarProperty Name="IDOrdemServico" ColumnName="IDOrdemServico" />
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="IDPrestadorServico" ColumnName="IDPrestadorServico" />
+          <ScalarProperty Name="DataOS" ColumnName="DataOS" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+          <ScalarProperty Name="IDEquipamento" ColumnName="IDEquipamento" />
+          <ScalarProperty Name="Defeito" ColumnName="Defeito" />
+          <ScalarProperty Name="NomeEquipamento" ColumnName="NomeEquipamento" />
+          <ScalarProperty Name="DataAquisicao" ColumnName="DataAquisicao" />
+          <ScalarProperty Name="NumeroSerie" ColumnName="NumeroSerie" />
+          <ScalarProperty Name="NomePrestador" ColumnName="NomePrestador" />
+          <ScalarProperty Name="Documento" ColumnName="Documento" />
+          <ScalarProperty Name="Cidade" ColumnName="Cidade" />
+          <ScalarProperty Name="Telefone" ColumnName="Telefone" />
+          <ScalarProperty Name="Celular" ColumnName="Celular" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Logradouro" ColumnName="Logradouro" />
+          <ScalarProperty Name="EstornoOS" ColumnName="EstornoOS" />
+          <ScalarProperty Name="SituacaoOS" ColumnName="SituacaoOS" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_RelatorioQtdEstoque">
+      <EntityTypeMapping TypeName="PanificaModel.View_RelatorioQtdEstoque">
+        <MappingFragment StoreEntitySet="View_RelatorioQtdEstoque">
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="DescricaoProduto" ColumnName="DescricaoProduto" />
+          <ScalarProperty Name="CodigoBarras" ColumnName="CodigoBarras" />
+          <ScalarProperty Name="Marca" ColumnName="Marca" />
+          <ScalarProperty Name="Fabricante" ColumnName="Fabricante" />
+          <ScalarProperty Name="PrecoCompra" ColumnName="PrecoCompra" />
+          <ScalarProperty Name="IDUnidadeMedida" ColumnName="IDUnidadeMedida" />
+          <ScalarProperty Name="IDCategoria" ColumnName="IDCategoria" />
+          <ScalarProperty Name="NomeCategoria" ColumnName="NomeCategoria" />
+          <ScalarProperty Name="TipoUnidadeMedida" ColumnName="TipoUnidadeMedida" />
+          <ScalarProperty Name="PrecoVenda" ColumnName="PrecoVenda" />
+          <ScalarProperty Name="QuantidadeEstocada" ColumnName="QuantidadeEstocada" />
+          <ScalarProperty Name="EstoqueMinimo" ColumnName="EstoqueMinimo" />
+          <ScalarProperty Name="EntrouSaiu" ColumnName="EntrouSaiu" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+          <ScalarProperty Name="DataHora" ColumnName="DataHora" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_RelatorioSaidaProduto">
+      <EntityTypeMapping TypeName="PanificaModel.View_RelatorioSaidaProduto">
+        <MappingFragment StoreEntitySet="View_RelatorioSaidaProduto">
+          <ScalarProperty Name="IDRegistroSaida" ColumnName="IDRegistroSaida" />
+          <ScalarProperty Name="IDUsuario" ColumnName="IDUsuario" />
+          <ScalarProperty Name="IDOperacao" ColumnName="IDOperacao" />
+          <ScalarProperty Name="DataSaida" ColumnName="DataSaida" />
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="QuantidadeSaida" ColumnName="QuantidadeSaida" />
+          <ScalarProperty Name="DescricaoProduto" ColumnName="DescricaoProduto" />
+          <ScalarProperty Name="TipoOperacao" ColumnName="TipoOperacao" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+          <ScalarProperty Name="NomeCategoria" ColumnName="NomeCategoria" />
+          <ScalarProperty Name="TipoUnidadeMedida" ColumnName="TipoUnidadeMedida" />
+          <ScalarProperty Name="PrecoVenda" ColumnName="PrecoVenda" />
+          <ScalarProperty Name="EstornoSaida" ColumnName="EstornoSaida" />
+          <ScalarProperty Name="SituacaoSaida" ColumnName="SituacaoSaida" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_SaidaProdutoItem">
+      <EntityTypeMapping TypeName="PanificaModel.View_SaidaProdutoItem">
+        <MappingFragment StoreEntitySet="View_SaidaProdutoItem">
+          <ScalarProperty Name="TotalSaida" ColumnName="TotalSaida" />
+          <ScalarProperty Name="DescricaoProduto" ColumnName="DescricaoProduto" />
+          <ScalarProperty Name="PrecoSaida" ColumnName="PrecoSaida" />
+          <ScalarProperty Name="QuantidadeSaida" ColumnName="QuantidadeSaida" />
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+          <ScalarProperty Name="IDRegistroSaida" ColumnName="IDRegistroSaida" />
+          <ScalarProperty Name="IDRegistroSaidaItem" ColumnName="IDRegistroSaidaItem" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_EstoqueNivelBaixo">
+      <EntityTypeMapping TypeName="PanificaModel.View_EstoqueNivelBaixo">
+        <MappingFragment StoreEntitySet="View_EstoqueNivelBaixo">
+          <ScalarProperty Name="TipoUnidadeMedida" ColumnName="TipoUnidadeMedida" />
+          <ScalarProperty Name="NomeCategoria" ColumnName="NomeCategoria" />
+          <ScalarProperty Name="QuantidadeEstocada" ColumnName="QuantidadeEstocada" />
+          <ScalarProperty Name="EstoqueMinimo" ColumnName="EstoqueMinimo" />
+          <ScalarProperty Name="CodigoBarras" ColumnName="CodigoBarras" />
+          <ScalarProperty Name="DescricaoProduto" ColumnName="DescricaoProduto" />
+          <ScalarProperty Name="IDProduto" ColumnName="IDProduto" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

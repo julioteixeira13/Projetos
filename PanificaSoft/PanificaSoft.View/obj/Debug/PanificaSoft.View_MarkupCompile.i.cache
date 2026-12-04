@@ -1,0 +1,20 @@
+﻿PanificaSoft.View
+
+
+winexe
+C#
+.cs
+C:\Users\Julio Cesar\Documents\PanificaSoft\PanificaSoft.View\obj\Debug\
+PanificaSoft.View
+none
+false
+DEBUG;TRACE
+C:\Users\Julio Cesar\Documents\PanificaSoft\PanificaSoft.View\App.xaml
+351525776733
+5-1668583112
+61-1400907528
+30-556895864
+viewsRelatorios\FrmEstoqueRelatorio.xaml;viewsRelatorios\FrmFornecedorRelatorio.xaml;viewsRelatorios\FrmOrdemServicoRelatorio.xaml;views\FrmAlterarSenha.xaml;views\FrmCategoria.xaml;views\FrmConsultarOrdemServico.xaml;views\FrmConsultarEntradaProduto.xaml;views\FrmConsultarEquipamento.xaml;views\FrmConsultarEstoque.xaml;views\FrmConsultarEstoqueMovimentado.xaml;views\FrmConsultarFornecedor.xaml;views\FrmConsultarFuncionario.xaml;views\FrmConsultarPermissaoUsuario.xaml;views\FrmConsultarPrestadorServico.xaml;views\FrmConsultarProduto.xaml;views\FrmConsultarResuprimento.xaml;views\FrmConsultarSaidaProduto.xaml;views\FrmEntradaProduto.xaml;viewsRelatorios\FrmEntradaProdutoRelatorio.xaml;views\FrmEquipamento.xaml;views\FrmFuncionario.xaml;views\FrmGerarCodigoBarras.xaml;views\FrmLogin.xaml;views\FrmOrdemServico.xaml;views\FrmPerfil.xaml;views\FrmPermissao.xaml;views\FrmPreco.xaml;views\FrmPrestadorServico.xaml;views\FrmPrincipal.xaml;views\FrmProduto.xaml;views\FrmFornecedor.xaml;views\FrmSaidaProduto.xaml;viewsRelatorios\FrmSaidaProdutoRelatorio.xaml;views\FrmUsuario.xaml;views\FrmVisualizaoRealatorio.xaml;
+
+True
+

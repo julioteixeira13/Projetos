@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.40629.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "0 - Apresentacao", "0 - Apresentacao", "{860D12F2-7807-4B32-A33E-0F841F79EEE1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PanificaSoft.Apresentacao", "PanificaSoft.View\PanificaSoft.Apresentacao.csproj", "{48D0B2B4-7FE8-4BBE-8971-F53F37866C3C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3 - Dados", "3 - Dados", "{4291D61C-866B-4002-86F4-B26D6209F820}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PanificaSoft.Dados", "PanificaSoft.Dados\PanificaSoft.Dados.csproj", "{AD2D979B-C945-4758-840A-F2867196EFE7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{48D0B2B4-7FE8-4BBE-8971-F53F37866C3C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{48D0B2B4-7FE8-4BBE-8971-F53F37866C3C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{48D0B2B4-7FE8-4BBE-8971-F53F37866C3C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{48D0B2B4-7FE8-4BBE-8971-F53F37866C3C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AD2D979B-C945-4758-840A-F2867196EFE7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD2D979B-C945-4758-840A-F2867196EFE7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD2D979B-C945-4758-840A-F2867196EFE7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD2D979B-C945-4758-840A-F2867196EFE7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{48D0B2B4-7FE8-4BBE-8971-F53F37866C3C} = {860D12F2-7807-4B32-A33E-0F841F79EEE1}
+		{AD2D979B-C945-4758-840A-F2867196EFE7} = {4291D61C-866B-4002-86F4-B26D6209F820}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,97 @@
+c:\users\julio cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.View.exe.config
+c:\users\julio cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\App.baml
+c:\users\julio cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\App.g.cs
+c:\users\julio cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View_MarkupCompile.cache
+c:\users\julio cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.g.resources
+c:\users\julio cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.Properties.Resources.resources
+c:\users\julio cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.csproj.GenerateResource.Cache
+c:\users\julio cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.View.exe
+c:\users\julio cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.View.pdb
+c:\users\julio cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.exe
+c:\users\julio cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.pdb
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmFornecedor.baml
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmFornecedor.g.cs
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmFuncionario.baml
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmPrincipal.baml
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmProduto.baml
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmFuncionario.g.cs
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmPrincipal.g.cs
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmProduto.g.cs
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmEquipamento.baml
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmEquipamento.g.cs
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmUsuario.baml
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmUsuario.g.cs
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmPerfil.baml
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmPerfil.g.cs
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmPermissao.baml
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmPermissao.g.cs
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmOrdemServico.baml
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmOrdemServico.g.cs
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmEntradaProduto.baml
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmEntradaProduto.g.cs
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmSaidaProduto.baml
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmSaidaProduto.g.cs
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmLogin.baml
+C:\Users\Julio Cesar\documents\visual studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmLogin.g.cs
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmCategoria.baml
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmCategoria.g.cs
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.csprojResolveAssemblyReference.cache
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\bin\Debug\EntityFramework.dll
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\bin\Debug\EntityFramework.xml
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.Aplicacao.dll
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.Repositorio.dll
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.Aplicacao.pdb
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.Repositorio.pdb
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\Julio Cesar\Documents\Visual Studio 2013\Projects\PanificaSoft\PanificaSoft.View\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.View.exe.config
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.exe
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.pdb
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.csprojResolveAssemblyReference.cache
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmCategoria.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmEntradaProduto.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmEquipamento.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmFuncionario.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmLogin.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmOrdemServico.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmPerfil.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmPermissao.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmPrincipal.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmProduto.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmFornecedor.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmSaidaProduto.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmUsuario.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\App.baml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmCategoria.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmEntradaProduto.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmEquipamento.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmFuncionario.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmLogin.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmOrdemServico.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmPerfil.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmPermissao.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmPrincipal.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmProduto.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmFornecedor.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmSaidaProduto.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\views\FrmUsuario.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\App.g.cs
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View_MarkupCompile.cache
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.g.resources
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.Properties.Resources.resources
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.csproj.GenerateResource.Cache
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.View.exe
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.View.pdb
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.Aplicacao.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.Dominio.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.Repositorio.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\EntityFramework.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.Aplicacao.pdb
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.Dominio.pdb
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.Repositorio.pdb
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\EntityFramework.xml
+C:\Users\Julio Cesar\Desktop\PanificaSoft\PanificaSoft.View\bin\Debug\EntityFramework.SqlServer.xml
+D:\PanificaSoft\PanificaSoft.View\bin\Debug\PanificaSoft.View.exe.config
+D:\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.exe
+D:\PanificaSoft\PanificaSoft.View\obj\Debug\PanificaSoft.View.pdb

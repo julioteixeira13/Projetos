@@ -1,0 +1,1221 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="PanificaModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Categoria">
+    <Key>
+      <PropertyRef Name="IDCategoria" />
+    </Key>
+    <Property Name="IDCategoria" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DataCategoria" Type="datetime" />
+    <Property Name="NomeCategoria" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="AtivoCategoria" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Equipamento">
+    <Key>
+      <PropertyRef Name="IDEquipamento" />
+    </Key>
+    <Property Name="IDEquipamento" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DataCadastroEquipamento" Type="datetime" />
+    <Property Name="NomeEquipamento" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="DataAquisicao" Type="datetime" />
+    <Property Name="MarcaEquipamento" Type="varchar" MaxLength="50" />
+    <Property Name="NumeroSerie" Type="varchar" MaxLength="20" />
+    <Property Name="Observacao" Type="varchar" MaxLength="200" />
+    <Property Name="AtivoEquipamento" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Estoque">
+    <Key>
+      <PropertyRef Name="IDEstoque" />
+    </Key>
+    <Property Name="IDEstoque" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="QuantidadeEstocada" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="EstoqueMovimentado">
+    <Key>
+      <PropertyRef Name="IDEstoqueMovimentado" />
+    </Key>
+    <Property Name="IDEstoqueMovimentado" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="DataHora" Type="datetime" />
+    <Property Name="QuantidadeEstMovimento" Type="int" Nullable="false" />
+    <Property Name="EntrouSaiu" Type="varchar" MaxLength="20" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Fornecedor">
+    <Key>
+      <PropertyRef Name="IDFornecedor" />
+    </Key>
+    <Property Name="IDFornecedor" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DataCadastroFornecedor" Type="datetime" />
+    <Property Name="RazaoSocial" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="NomeFantasia" Type="varchar" MaxLength="50" />
+    <Property Name="Cnpj" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="Representante" Type="varchar" MaxLength="50" />
+    <Property Name="Site" Type="varchar" MaxLength="25" />
+    <Property Name="AtivoFornecedor" Type="bit" />
+    <Property Name="Email" Type="varchar" MaxLength="50" />
+    <Property Name="Logradouro" Type="varchar" MaxLength="100" />
+    <Property Name="Bairro" Type="varchar" MaxLength="70" />
+    <Property Name="Cidade" Type="varchar" MaxLength="50" />
+    <Property Name="Telefone" Type="varchar" MaxLength="20" />
+    <Property Name="Celular" Type="varchar" MaxLength="20" />
+    <Property Name="Estado" Type="varchar" MaxLength="80" />
+  </EntityType>
+  <EntityType Name="Funcionario">
+    <Key>
+      <PropertyRef Name="IDFuncionario" />
+    </Key>
+    <Property Name="IDFuncionario" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Nome" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="DataCadastroFuncionario" Type="datetime" />
+    <Property Name="Nascimento" Type="datetime" />
+    <Property Name="Cpf" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="Rg" Type="varchar" MaxLength="15" />
+    <Property Name="Cargo" Type="varchar" MaxLength="50" />
+    <Property Name="AtivoFuncionario" Type="bit" />
+    <Property Name="Foto" Type="varbinary(max)" />
+    <Property Name="Email" Type="varchar" MaxLength="50" />
+    <Property Name="Logradouro" Type="varchar" MaxLength="100" />
+    <Property Name="Bairro" Type="varchar" MaxLength="70" />
+    <Property Name="Cidade" Type="varchar" MaxLength="50" />
+    <Property Name="Telefone" Type="varchar" MaxLength="20" />
+    <Property Name="Celular" Type="varchar" MaxLength="20" />
+    <Property Name="Estado" Type="varchar" MaxLength="80" />
+  </EntityType>
+  <EntityType Name="Operacao">
+    <Key>
+      <PropertyRef Name="IDOperacao" />
+    </Key>
+    <Property Name="IDOperacao" Type="int" Nullable="false" />
+    <Property Name="DataOperacao" Type="datetime" />
+    <Property Name="TipoOperacao" Type="varchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="OrdemServico">
+    <Key>
+      <PropertyRef Name="IDOrdemServico" />
+    </Key>
+    <Property Name="IDOrdemServico" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="IDPrestadorServico" Type="int" Nullable="false" />
+    <Property Name="DataOS" Type="datetime" />
+    <Property Name="EstornoOS" Type="bit" />
+    <Property Name="SituacaoOS" Type="bit" />
+  </EntityType>
+  <EntityType Name="OrdemServicoItem">
+    <Key>
+      <PropertyRef Name="IDOrdemServico" />
+      <PropertyRef Name="IDEquipamento" />
+    </Key>
+    <Property Name="IDOrdemServico" Type="int" Nullable="false" />
+    <Property Name="IDEquipamento" Type="int" Nullable="false" />
+    <Property Name="Defeito" Type="varchar" MaxLength="80" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Perfil">
+    <Key>
+      <PropertyRef Name="IDPerfil" />
+    </Key>
+    <Property Name="IDPerfil" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DataPerfil" Type="datetime" />
+    <Property Name="NomePerfil" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="AtivoPerfil" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PermissaoUsuario">
+    <Key>
+      <PropertyRef Name="IDUsuario" />
+      <PropertyRef Name="IDPerfil" />
+    </Key>
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="IDPerfil" Type="int" Nullable="false" />
+    <Property Name="DataPermissao" Type="datetime" />
+    <Property Name="Incluir" Type="bit" />
+    <Property Name="Alterar" Type="bit" />
+    <Property Name="Excluir" Type="bit" />
+    <Property Name="Consultar" Type="bit" />
+  </EntityType>
+  <EntityType Name="Preco">
+    <Key>
+      <PropertyRef Name="IDPreco" />
+    </Key>
+    <Property Name="IDPreco" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="PrecoVenda" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="Percentual" Type="decimal" Precision="18" Scale="2" />
+  </EntityType>
+  <EntityType Name="PrestadorServico">
+    <Key>
+      <PropertyRef Name="IDPrestadorServico" />
+    </Key>
+    <Property Name="IDPrestadorServico" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NomePrestador" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="DataPrestador" Type="datetime" />
+    <Property Name="Documento" Type="varchar" MaxLength="20" />
+    <Property Name="Cidade" Type="varchar" MaxLength="50" />
+    <Property Name="Estado" Type="varchar" MaxLength="30" />
+    <Property Name="Telefone" Type="varchar" MaxLength="20" />
+    <Property Name="Celular" Type="varchar" MaxLength="20" />
+    <Property Name="Email" Type="varchar" MaxLength="50" />
+    <Property Name="AtivoPrestador" Type="bit" />
+    <Property Name="Bairro" Type="varchar" MaxLength="50" />
+    <Property Name="Logradouro" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="Produto">
+    <Key>
+      <PropertyRef Name="IDProduto" />
+    </Key>
+    <Property Name="IDProduto" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DataCadastro" Type="datetime" />
+    <Property Name="DescricaoProduto" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="CodigoBarras" Type="varchar" MaxLength="30" />
+    <Property Name="Marca" Type="varchar" MaxLength="50" />
+    <Property Name="Fabricante" Type="varchar" MaxLength="50" />
+    <Property Name="PrecoCompra" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="AtivoProduto" Type="bit" Nullable="false" />
+    <Property Name="Foto" Type="varbinary(max)" />
+    <Property Name="IDUnidadeMedida" Type="int" />
+    <Property Name="IDCategoria" Type="int" />
+    <Property Name="EstoqueMinimo" Type="int" />
+  </EntityType>
+  <EntityType Name="RegistroEntrada">
+    <Key>
+      <PropertyRef Name="IDRegistroEntrada" />
+    </Key>
+    <Property Name="IDRegistroEntrada" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="IDFornecedor" Type="int" Nullable="false" />
+    <Property Name="DataEntrada" Type="datetime" />
+    <Property Name="EstornoEntrada" Type="bit" />
+    <Property Name="SituacaoEntrada" Type="bit" />
+  </EntityType>
+  <EntityType Name="RegistroEntradaItem">
+    <Key>
+      <PropertyRef Name="IDRegistroEntradaItem" />
+    </Key>
+    <Property Name="IDRegistroEntradaItem" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IDRegistroEntrada" Type="int" Nullable="false" />
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="QuantidadeEntrada" Type="int" Nullable="false" />
+    <Property Name="PrecoEntrada" Type="decimal" Precision="18" Scale="2" />
+  </EntityType>
+  <EntityType Name="RegistroSaida">
+    <Key>
+      <PropertyRef Name="IDRegistroSaida" />
+    </Key>
+    <Property Name="IDRegistroSaida" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="IDOperacao" Type="int" Nullable="false" />
+    <Property Name="DataSaida" Type="datetime" />
+    <Property Name="EstornoSaida" Type="bit" />
+    <Property Name="SituacaoSaida" Type="bit" />
+  </EntityType>
+  <EntityType Name="RegistroSaidaItem">
+    <Key>
+      <PropertyRef Name="IDRegistroSaidaItem" />
+    </Key>
+    <Property Name="IDRegistroSaidaItem" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IDRegistroSaida" Type="int" Nullable="false" />
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="QuantidadeSaida" Type="int" Nullable="false" />
+    <Property Name="PrecoSaida" Type="decimal" Precision="18" Scale="2" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="UnidadeMedida">
+    <Key>
+      <PropertyRef Name="IDUnidadeMedida" />
+    </Key>
+    <Property Name="IDUnidadeMedida" Type="int" Nullable="false" />
+    <Property Name="TipoUnidadeMedida" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="NomeUndMedida" Type="varchar" MaxLength="50" />
+    <Property Name="DataUndMedida" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Usuario">
+    <Key>
+      <PropertyRef Name="IDUsuario" />
+    </Key>
+    <Property Name="IDUsuario" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IDFuncionario" Type="int" Nullable="false" />
+    <Property Name="Login" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="Senha" Type="varchar" MaxLength="70" Nullable="false" />
+    <Property Name="AtivoUsuario" Type="bit" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_EntradaProdutoItem' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_EntradaProdutoItem">
+    <Key>
+      <PropertyRef Name="IDProduto" />
+      <PropertyRef Name="QuantidadeEntrada" />
+      <PropertyRef Name="IDRegistroEntradaItem" />
+      <PropertyRef Name="IDRegistroEntrada" />
+      <PropertyRef Name="DescricaoProduto" />
+    </Key>
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="QuantidadeEntrada" Type="int" Nullable="false" />
+    <Property Name="ValorTotal" Type="decimal" Precision="29" Scale="2" />
+    <Property Name="IDRegistroEntradaItem" Type="int" Nullable="false" />
+    <Property Name="IDRegistroEntrada" Type="int" Nullable="false" />
+    <Property Name="PrecoEntrada" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="DescricaoProduto" Type="varchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_Estoque' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_Estoque">
+    <Key>
+      <PropertyRef Name="IDEstoque" />
+      <PropertyRef Name="IDProduto" />
+      <PropertyRef Name="QuantidadeEstocada" />
+      <PropertyRef Name="DescricaoProduto" />
+    </Key>
+    <Property Name="IDEstoque" Type="int" Nullable="false" />
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="QuantidadeEstocada" Type="int" Nullable="false" />
+    <Property Name="DescricaoProduto" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="CodigoBarras" Type="varchar" MaxLength="30" />
+    <Property Name="Marca" Type="varchar" MaxLength="50" />
+    <Property Name="Fabricante" Type="varchar" MaxLength="50" />
+    <Property Name="Foto" Type="varbinary(max)" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_EstoqueMovimentado' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_EstoqueMovimentado">
+    <Key>
+      <PropertyRef Name="IDEstoqueMovimentado" />
+      <PropertyRef Name="IDProduto" />
+      <PropertyRef Name="IDUsuario" />
+      <PropertyRef Name="QuantidadeEstMovimento" />
+      <PropertyRef Name="EntrouSaiu" />
+      <PropertyRef Name="Login" />
+      <PropertyRef Name="DescricaoProduto" />
+      <PropertyRef Name="NomeCategoria" />
+      <PropertyRef Name="TipoUnidadeMedida" />
+    </Key>
+    <Property Name="IDEstoqueMovimentado" Type="int" Nullable="false" />
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="DataHora" Type="datetime" />
+    <Property Name="QuantidadeEstMovimento" Type="int" Nullable="false" />
+    <Property Name="EntrouSaiu" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="Login" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="DescricaoProduto" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="CodigoBarras" Type="varchar" MaxLength="30" />
+    <Property Name="NomeCategoria" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TipoUnidadeMedida" Type="varchar" MaxLength="10" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_EstoqueNivelBaixo' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_EstoqueNivelBaixo">
+    <Key>
+      <PropertyRef Name="IDProduto" />
+      <PropertyRef Name="DescricaoProduto" />
+      <PropertyRef Name="QuantidadeEstocada" />
+      <PropertyRef Name="NomeCategoria" />
+      <PropertyRef Name="TipoUnidadeMedida" />
+    </Key>
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="DescricaoProduto" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="CodigoBarras" Type="varchar" MaxLength="30" />
+    <Property Name="EstoqueMinimo" Type="int" />
+    <Property Name="QuantidadeEstocada" Type="int" Nullable="false" />
+    <Property Name="NomeCategoria" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TipoUnidadeMedida" Type="varchar" MaxLength="10" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_OrdemServico' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_OrdemServico">
+    <Key>
+      <PropertyRef Name="IDOrdemServico" />
+      <PropertyRef Name="IDUsuario" />
+      <PropertyRef Name="IDPrestadorServico" />
+      <PropertyRef Name="Login" />
+      <PropertyRef Name="NomePrestador" />
+      <PropertyRef Name="Defeito" />
+    </Key>
+    <Property Name="IDOrdemServico" Type="int" Nullable="false" />
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="IDPrestadorServico" Type="int" Nullable="false" />
+    <Property Name="DataOS" Type="datetime" />
+    <Property Name="EstornoOS" Type="bit" />
+    <Property Name="SituacaoOS" Type="bit" />
+    <Property Name="Login" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="NomePrestador" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Documento" Type="varchar" MaxLength="20" />
+    <Property Name="Cidade" Type="varchar" MaxLength="50" />
+    <Property Name="Estado" Type="varchar" MaxLength="30" />
+    <Property Name="Telefone" Type="varchar" MaxLength="20" />
+    <Property Name="Celular" Type="varchar" MaxLength="20" />
+    <Property Name="Email" Type="varchar" MaxLength="50" />
+    <Property Name="Bairro" Type="varchar" MaxLength="50" />
+    <Property Name="Logradouro" Type="varchar" MaxLength="100" />
+    <Property Name="Defeito" Type="varchar" MaxLength="80" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_OrdemServicoItem' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_OrdemServicoItem">
+    <Key>
+      <PropertyRef Name="IDOrdemServico" />
+      <PropertyRef Name="IDEquipamento" />
+      <PropertyRef Name="Defeito" />
+      <PropertyRef Name="NomeEquipamento" />
+    </Key>
+    <Property Name="IDOrdemServico" Type="int" Nullable="false" />
+    <Property Name="IDEquipamento" Type="int" Nullable="false" />
+    <Property Name="Defeito" Type="varchar" MaxLength="80" Nullable="false" />
+    <Property Name="NomeEquipamento" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="DataAquisicao" Type="datetime" />
+    <Property Name="MarcaEquipamento" Type="varchar" MaxLength="50" />
+    <Property Name="NumeroSerie" Type="varchar" MaxLength="20" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_Permissao' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_Permissao">
+    <Key>
+      <PropertyRef Name="IDUsuario" />
+      <PropertyRef Name="IDPerfil" />
+      <PropertyRef Name="NomePerfil" />
+      <PropertyRef Name="Login" />
+    </Key>
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="IDPerfil" Type="int" Nullable="false" />
+    <Property Name="DataPermissao" Type="datetime" />
+    <Property Name="Incluir" Type="bit" />
+    <Property Name="Alterar" Type="bit" />
+    <Property Name="Excluir" Type="bit" />
+    <Property Name="Consultar" Type="bit" />
+    <Property Name="NomePerfil" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Login" Type="varchar" MaxLength="30" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_Produto' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_Produto">
+    <Key>
+      <PropertyRef Name="IDProduto" />
+      <PropertyRef Name="DescricaoProduto" />
+      <PropertyRef Name="AtivoProduto" />
+      <PropertyRef Name="NomeCategoria" />
+      <PropertyRef Name="TipoUnidadeMedida" />
+    </Key>
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="DataCadastro" Type="datetime" />
+    <Property Name="DescricaoProduto" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="CodigoBarras" Type="varchar" MaxLength="30" />
+    <Property Name="Marca" Type="varchar" MaxLength="50" />
+    <Property Name="Fabricante" Type="varchar" MaxLength="50" />
+    <Property Name="PrecoCompra" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="AtivoProduto" Type="bit" Nullable="false" />
+    <Property Name="Foto" Type="varbinary(max)" />
+    <Property Name="PrecoVenda" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="NomeCategoria" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TipoUnidadeMedida" Type="varchar" MaxLength="10" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_RegistroEntrada' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_RegistroEntrada">
+    <Key>
+      <PropertyRef Name="IDRegistroEntrada" />
+      <PropertyRef Name="IDUsuario" />
+      <PropertyRef Name="IDFornecedor" />
+      <PropertyRef Name="RazaoSocial" />
+      <PropertyRef Name="Cnpj" />
+      <PropertyRef Name="Login" />
+      <PropertyRef Name="QuantidadeEntrada" />
+      <PropertyRef Name="DescricaoProduto" />
+      <PropertyRef Name="NomeCategoria" />
+      <PropertyRef Name="TipoUnidadeMedida" />
+    </Key>
+    <Property Name="IDRegistroEntrada" Type="int" Nullable="false" />
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="IDFornecedor" Type="int" Nullable="false" />
+    <Property Name="DataEntrada" Type="datetime" />
+    <Property Name="EstornoEntrada" Type="bit" />
+    <Property Name="SituacaoEntrada" Type="bit" />
+    <Property Name="RazaoSocial" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Cnpj" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="Login" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="QuantidadeEntrada" Type="int" Nullable="false" />
+    <Property Name="DescricaoProduto" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="NomeCategoria" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TipoUnidadeMedida" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="PrecoEntrada" Type="decimal" Precision="18" Scale="2" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_RegistroSaida' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_RegistroSaida">
+    <Key>
+      <PropertyRef Name="IDRegistroSaida" />
+      <PropertyRef Name="IDUsuario" />
+      <PropertyRef Name="IDOperacao" />
+      <PropertyRef Name="Login" />
+      <PropertyRef Name="TipoOperacao" />
+      <PropertyRef Name="QuantidadeSaida" />
+      <PropertyRef Name="DescricaoProduto" />
+      <PropertyRef Name="NomeCategoria" />
+      <PropertyRef Name="TipoUnidadeMedida" />
+    </Key>
+    <Property Name="IDRegistroSaida" Type="int" Nullable="false" />
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="IDOperacao" Type="int" Nullable="false" />
+    <Property Name="DataSaida" Type="datetime" />
+    <Property Name="EstornoSaida" Type="bit" />
+    <Property Name="SituacaoSaida" Type="bit" />
+    <Property Name="Login" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="TipoOperacao" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="QuantidadeSaida" Type="int" Nullable="false" />
+    <Property Name="DescricaoProduto" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="NomeCategoria" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TipoUnidadeMedida" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="PrecoSaida" Type="decimal" Precision="18" Scale="2" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_RelatorioEntradaProduto' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_RelatorioEntradaProduto">
+    <Key>
+      <PropertyRef Name="IDRegistroEntrada" />
+      <PropertyRef Name="IDUsuario" />
+      <PropertyRef Name="IDFornecedor" />
+      <PropertyRef Name="IDProduto" />
+      <PropertyRef Name="QuantidadeEntrada" />
+      <PropertyRef Name="DescricaoProduto" />
+      <PropertyRef Name="NomeCategoria" />
+      <PropertyRef Name="TipoUnidadeMedida" />
+      <PropertyRef Name="RazaoSocial" />
+      <PropertyRef Name="Cnpj" />
+      <PropertyRef Name="Login" />
+      <PropertyRef Name="IDRegistroEntradaItem" />
+    </Key>
+    <Property Name="IDRegistroEntrada" Type="int" Nullable="false" />
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="IDFornecedor" Type="int" Nullable="false" />
+    <Property Name="DataEntrada" Type="datetime" />
+    <Property Name="EstornoEntrada" Type="bit" />
+    <Property Name="SituacaoEntrada" Type="bit" />
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="QuantidadeEntrada" Type="int" Nullable="false" />
+    <Property Name="DescricaoProduto" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="PrecoCompra" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="NomeCategoria" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TipoUnidadeMedida" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="RazaoSocial" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Cnpj" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="Celular" Type="varchar" MaxLength="20" />
+    <Property Name="Telefone" Type="varchar" MaxLength="20" />
+    <Property Name="Logradouro" Type="varchar" MaxLength="100" />
+    <Property Name="Login" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="IDRegistroEntradaItem" Type="int" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_RelatorioOrdemServico' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_RelatorioOrdemServico">
+    <Key>
+      <PropertyRef Name="IDOrdemServico" />
+      <PropertyRef Name="IDUsuario" />
+      <PropertyRef Name="IDPrestadorServico" />
+      <PropertyRef Name="Login" />
+      <PropertyRef Name="IDEquipamento" />
+      <PropertyRef Name="Defeito" />
+      <PropertyRef Name="NomeEquipamento" />
+      <PropertyRef Name="NomePrestador" />
+    </Key>
+    <Property Name="IDOrdemServico" Type="int" Nullable="false" />
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="IDPrestadorServico" Type="int" Nullable="false" />
+    <Property Name="DataOS" Type="datetime" />
+    <Property Name="Login" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="IDEquipamento" Type="int" Nullable="false" />
+    <Property Name="Defeito" Type="varchar" MaxLength="80" Nullable="false" />
+    <Property Name="NomeEquipamento" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="DataAquisicao" Type="datetime" />
+    <Property Name="NumeroSerie" Type="varchar" MaxLength="20" />
+    <Property Name="NomePrestador" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Documento" Type="varchar" MaxLength="20" />
+    <Property Name="Cidade" Type="varchar" MaxLength="50" />
+    <Property Name="Telefone" Type="varchar" MaxLength="20" />
+    <Property Name="Celular" Type="varchar" MaxLength="20" />
+    <Property Name="Email" Type="varchar" MaxLength="50" />
+    <Property Name="Logradouro" Type="varchar" MaxLength="100" />
+    <Property Name="EstornoOS" Type="bit" />
+    <Property Name="SituacaoOS" Type="bit" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_RelatorioQtdEstoque' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_RelatorioQtdEstoque">
+    <Key>
+      <PropertyRef Name="IDProduto" />
+      <PropertyRef Name="DescricaoProduto" />
+      <PropertyRef Name="NomeCategoria" />
+      <PropertyRef Name="TipoUnidadeMedida" />
+      <PropertyRef Name="QuantidadeEstocada" />
+      <PropertyRef Name="EntrouSaiu" />
+      <PropertyRef Name="Login" />
+    </Key>
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="DescricaoProduto" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="CodigoBarras" Type="varchar" MaxLength="30" />
+    <Property Name="Marca" Type="varchar" MaxLength="50" />
+    <Property Name="Fabricante" Type="varchar" MaxLength="50" />
+    <Property Name="PrecoCompra" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="IDUnidadeMedida" Type="int" />
+    <Property Name="IDCategoria" Type="int" />
+    <Property Name="NomeCategoria" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TipoUnidadeMedida" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="PrecoVenda" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="QuantidadeEstocada" Type="int" Nullable="false" />
+    <Property Name="EstoqueMinimo" Type="int" />
+    <Property Name="EntrouSaiu" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="Login" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="DataHora" Type="datetime" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_RelatorioSaidaProduto' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_RelatorioSaidaProduto">
+    <Key>
+      <PropertyRef Name="IDRegistroSaida" />
+      <PropertyRef Name="IDUsuario" />
+      <PropertyRef Name="IDOperacao" />
+      <PropertyRef Name="IDProduto" />
+      <PropertyRef Name="QuantidadeSaida" />
+      <PropertyRef Name="DescricaoProduto" />
+      <PropertyRef Name="TipoOperacao" />
+      <PropertyRef Name="Login" />
+      <PropertyRef Name="NomeCategoria" />
+      <PropertyRef Name="TipoUnidadeMedida" />
+    </Key>
+    <Property Name="IDRegistroSaida" Type="int" Nullable="false" />
+    <Property Name="IDUsuario" Type="int" Nullable="false" />
+    <Property Name="IDOperacao" Type="int" Nullable="false" />
+    <Property Name="DataSaida" Type="datetime" />
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="QuantidadeSaida" Type="int" Nullable="false" />
+    <Property Name="DescricaoProduto" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TipoOperacao" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Login" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="NomeCategoria" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TipoUnidadeMedida" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="PrecoVenda" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="EstornoSaida" Type="bit" />
+    <Property Name="SituacaoSaida" Type="bit" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'Panifica.dbo.View_SaidaProdutoItem' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_SaidaProdutoItem">
+    <Key>
+      <PropertyRef Name="IDRegistroSaidaItem" />
+      <PropertyRef Name="IDRegistroSaida" />
+      <PropertyRef Name="IDProduto" />
+      <PropertyRef Name="QuantidadeSaida" />
+      <PropertyRef Name="DescricaoProduto" />
+    </Key>
+    <Property Name="IDRegistroSaidaItem" Type="int" Nullable="false" />
+    <Property Name="IDRegistroSaida" Type="int" Nullable="false" />
+    <Property Name="IDProduto" Type="int" Nullable="false" />
+    <Property Name="QuantidadeSaida" Type="int" Nullable="false" />
+    <Property Name="PrecoSaida" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="DescricaoProduto" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TotalSaida" Type="decimal" Precision="29" Scale="2" />
+  </EntityType>
+  <Association Name="FK_Estoque_Produto">
+    <End Role="Produto" Type="Self.Produto" Multiplicity="1" />
+    <End Role="Estoque" Type="Self.Estoque" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Produto">
+        <PropertyRef Name="IDProduto" />
+      </Principal>
+      <Dependent Role="Estoque">
+        <PropertyRef Name="IDProduto" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_EstoqueMovimentado_Produto">
+    <End Role="Produto" Type="Self.Produto" Multiplicity="1" />
+    <End Role="EstoqueMovimentado" Type="Self.EstoqueMovimentado" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Produto">
+        <PropertyRef Name="IDProduto" />
+      </Principal>
+      <Dependent Role="EstoqueMovimentado">
+        <PropertyRef Name="IDProduto" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_EstoqueMovimentado_Usuario">
+    <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+    <End Role="EstoqueMovimentado" Type="Self.EstoqueMovimentado" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Usuario">
+        <PropertyRef Name="IDUsuario" />
+      </Principal>
+      <Dependent Role="EstoqueMovimentado">
+        <PropertyRef Name="IDUsuario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OrdemServico_PrestadorServico">
+    <End Role="PrestadorServico" Type="Self.PrestadorServico" Multiplicity="1" />
+    <End Role="OrdemServico" Type="Self.OrdemServico" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PrestadorServico">
+        <PropertyRef Name="IDPrestadorServico" />
+      </Principal>
+      <Dependent Role="OrdemServico">
+        <PropertyRef Name="IDPrestadorServico" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OrdemServico_Usuario">
+    <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+    <End Role="OrdemServico" Type="Self.OrdemServico" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Usuario">
+        <PropertyRef Name="IDUsuario" />
+      </Principal>
+      <Dependent Role="OrdemServico">
+        <PropertyRef Name="IDUsuario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OrdemServicoItem_Equipamento">
+    <End Role="Equipamento" Type="Self.Equipamento" Multiplicity="1" />
+    <End Role="OrdemServicoItem" Type="Self.OrdemServicoItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Equipamento">
+        <PropertyRef Name="IDEquipamento" />
+      </Principal>
+      <Dependent Role="OrdemServicoItem">
+        <PropertyRef Name="IDEquipamento" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OrdemServicoItem_OrdemServico">
+    <End Role="OrdemServico" Type="Self.OrdemServico" Multiplicity="1" />
+    <End Role="OrdemServicoItem" Type="Self.OrdemServicoItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="OrdemServico">
+        <PropertyRef Name="IDOrdemServico" />
+      </Principal>
+      <Dependent Role="OrdemServicoItem">
+        <PropertyRef Name="IDOrdemServico" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PermissaoUsuario_Perfil">
+    <End Role="Perfil" Type="Self.Perfil" Multiplicity="1" />
+    <End Role="PermissaoUsuario" Type="Self.PermissaoUsuario" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Perfil">
+        <PropertyRef Name="IDPerfil" />
+      </Principal>
+      <Dependent Role="PermissaoUsuario">
+        <PropertyRef Name="IDPerfil" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PermissaoUsuario_Usuario">
+    <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+    <End Role="PermissaoUsuario" Type="Self.PermissaoUsuario" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Usuario">
+        <PropertyRef Name="IDUsuario" />
+      </Principal>
+      <Dependent Role="PermissaoUsuario">
+        <PropertyRef Name="IDUsuario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Preco_Produto">
+    <End Role="Produto" Type="Self.Produto" Multiplicity="1" />
+    <End Role="Preco" Type="Self.Preco" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Produto">
+        <PropertyRef Name="IDProduto" />
+      </Principal>
+      <Dependent Role="Preco">
+        <PropertyRef Name="IDProduto" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Produto_Categoria">
+    <End Role="Categoria" Type="Self.Categoria" Multiplicity="0..1" />
+    <End Role="Produto" Type="Self.Produto" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Categoria">
+        <PropertyRef Name="IDCategoria" />
+      </Principal>
+      <Dependent Role="Produto">
+        <PropertyRef Name="IDCategoria" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Produto_UnidadeMedida">
+    <End Role="UnidadeMedida" Type="Self.UnidadeMedida" Multiplicity="0..1" />
+    <End Role="Produto" Type="Self.Produto" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UnidadeMedida">
+        <PropertyRef Name="IDUnidadeMedida" />
+      </Principal>
+      <Dependent Role="Produto">
+        <PropertyRef Name="IDUnidadeMedida" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RegistroEntrada_Fornecedor">
+    <End Role="Fornecedor" Type="Self.Fornecedor" Multiplicity="1" />
+    <End Role="RegistroEntrada" Type="Self.RegistroEntrada" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Fornecedor">
+        <PropertyRef Name="IDFornecedor" />
+      </Principal>
+      <Dependent Role="RegistroEntrada">
+        <PropertyRef Name="IDFornecedor" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RegistroEntrada_Usuario">
+    <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+    <End Role="RegistroEntrada" Type="Self.RegistroEntrada" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Usuario">
+        <PropertyRef Name="IDUsuario" />
+      </Principal>
+      <Dependent Role="RegistroEntrada">
+        <PropertyRef Name="IDUsuario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RegistroEntradaItem_Produto">
+    <End Role="Produto" Type="Self.Produto" Multiplicity="1" />
+    <End Role="RegistroEntradaItem" Type="Self.RegistroEntradaItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Produto">
+        <PropertyRef Name="IDProduto" />
+      </Principal>
+      <Dependent Role="RegistroEntradaItem">
+        <PropertyRef Name="IDProduto" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RegistroEntradaItem_RegistroEntrada">
+    <End Role="RegistroEntrada" Type="Self.RegistroEntrada" Multiplicity="1" />
+    <End Role="RegistroEntradaItem" Type="Self.RegistroEntradaItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RegistroEntrada">
+        <PropertyRef Name="IDRegistroEntrada" />
+      </Principal>
+      <Dependent Role="RegistroEntradaItem">
+        <PropertyRef Name="IDRegistroEntrada" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RegistroSaida_Operacao">
+    <End Role="Operacao" Type="Self.Operacao" Multiplicity="1" />
+    <End Role="RegistroSaida" Type="Self.RegistroSaida" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Operacao">
+        <PropertyRef Name="IDOperacao" />
+      </Principal>
+      <Dependent Role="RegistroSaida">
+        <PropertyRef Name="IDOperacao" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RegistroSaida_Usuario">
+    <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+    <End Role="RegistroSaida" Type="Self.RegistroSaida" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Usuario">
+        <PropertyRef Name="IDUsuario" />
+      </Principal>
+      <Dependent Role="RegistroSaida">
+        <PropertyRef Name="IDUsuario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RegistroSaidaItem_Produto">
+    <End Role="Produto" Type="Self.Produto" Multiplicity="1" />
+    <End Role="RegistroSaidaItem" Type="Self.RegistroSaidaItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Produto">
+        <PropertyRef Name="IDProduto" />
+      </Principal>
+      <Dependent Role="RegistroSaidaItem">
+        <PropertyRef Name="IDProduto" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RegistroSaidaItem_RegistroSaida">
+    <End Role="RegistroSaida" Type="Self.RegistroSaida" Multiplicity="1" />
+    <End Role="RegistroSaidaItem" Type="Self.RegistroSaidaItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RegistroSaida">
+        <PropertyRef Name="IDRegistroSaida" />
+      </Principal>
+      <Dependent Role="RegistroSaidaItem">
+        <PropertyRef Name="IDRegistroSaida" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Usuario_Funcionario">
+    <End Role="Funcionario" Type="Self.Funcionario" Multiplicity="1" />
+    <End Role="Usuario" Type="Self.Usuario" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Funcionario">
+        <PropertyRef Name="IDFuncionario" />
+      </Principal>
+      <Dependent Role="Usuario">
+        <PropertyRef Name="IDFuncionario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="PanificaModelStoreContainer">
+    <EntitySet Name="Categoria" EntityType="Self.Categoria" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Equipamento" EntityType="Self.Equipamento" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Estoque" EntityType="Self.Estoque" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="EstoqueMovimentado" EntityType="Self.EstoqueMovimentado" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Fornecedor" EntityType="Self.Fornecedor" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Funcionario" EntityType="Self.Funcionario" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Operacao" EntityType="Self.Operacao" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="OrdemServico" EntityType="Self.OrdemServico" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="OrdemServicoItem" EntityType="Self.OrdemServicoItem" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Perfil" EntityType="Self.Perfil" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PermissaoUsuario" EntityType="Self.PermissaoUsuario" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Preco" EntityType="Self.Preco" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PrestadorServico" EntityType="Self.PrestadorServico" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Produto" EntityType="Self.Produto" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RegistroEntrada" EntityType="Self.RegistroEntrada" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RegistroEntradaItem" EntityType="Self.RegistroEntradaItem" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RegistroSaida" EntityType="Self.RegistroSaida" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RegistroSaidaItem" EntityType="Self.RegistroSaidaItem" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UnidadeMedida" EntityType="Self.UnidadeMedida" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Usuario" EntityType="Self.Usuario" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="View_EntradaProdutoItem" EntityType="Self.View_EntradaProdutoItem" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_EntradaProdutoItem].[IDProduto] AS [IDProduto], 
+    [View_EntradaProdutoItem].[QuantidadeEntrada] AS [QuantidadeEntrada], 
+    [View_EntradaProdutoItem].[ValorTotal] AS [ValorTotal], 
+    [View_EntradaProdutoItem].[IDRegistroEntradaItem] AS [IDRegistroEntradaItem], 
+    [View_EntradaProdutoItem].[IDRegistroEntrada] AS [IDRegistroEntrada], 
+    [View_EntradaProdutoItem].[PrecoEntrada] AS [PrecoEntrada], 
+    [View_EntradaProdutoItem].[DescricaoProduto] AS [DescricaoProduto]
+    FROM [dbo].[View_EntradaProdutoItem] AS [View_EntradaProdutoItem]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_Estoque" EntityType="Self.View_Estoque" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_Estoque].[IDEstoque] AS [IDEstoque], 
+    [View_Estoque].[IDProduto] AS [IDProduto], 
+    [View_Estoque].[QuantidadeEstocada] AS [QuantidadeEstocada], 
+    [View_Estoque].[DescricaoProduto] AS [DescricaoProduto], 
+    [View_Estoque].[CodigoBarras] AS [CodigoBarras], 
+    [View_Estoque].[Marca] AS [Marca], 
+    [View_Estoque].[Fabricante] AS [Fabricante], 
+    [View_Estoque].[Foto] AS [Foto]
+    FROM [dbo].[View_Estoque] AS [View_Estoque]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_EstoqueMovimentado" EntityType="Self.View_EstoqueMovimentado" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_EstoqueMovimentado].[IDEstoqueMovimentado] AS [IDEstoqueMovimentado], 
+    [View_EstoqueMovimentado].[IDProduto] AS [IDProduto], 
+    [View_EstoqueMovimentado].[IDUsuario] AS [IDUsuario], 
+    [View_EstoqueMovimentado].[DataHora] AS [DataHora], 
+    [View_EstoqueMovimentado].[QuantidadeEstMovimento] AS [QuantidadeEstMovimento], 
+    [View_EstoqueMovimentado].[EntrouSaiu] AS [EntrouSaiu], 
+    [View_EstoqueMovimentado].[Login] AS [Login], 
+    [View_EstoqueMovimentado].[DescricaoProduto] AS [DescricaoProduto], 
+    [View_EstoqueMovimentado].[CodigoBarras] AS [CodigoBarras], 
+    [View_EstoqueMovimentado].[NomeCategoria] AS [NomeCategoria], 
+    [View_EstoqueMovimentado].[TipoUnidadeMedida] AS [TipoUnidadeMedida]
+    FROM [dbo].[View_EstoqueMovimentado] AS [View_EstoqueMovimentado]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_EstoqueNivelBaixo" EntityType="Self.View_EstoqueNivelBaixo" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_EstoqueNivelBaixo].[IDProduto] AS [IDProduto], 
+    [View_EstoqueNivelBaixo].[DescricaoProduto] AS [DescricaoProduto], 
+    [View_EstoqueNivelBaixo].[CodigoBarras] AS [CodigoBarras], 
+    [View_EstoqueNivelBaixo].[EstoqueMinimo] AS [EstoqueMinimo], 
+    [View_EstoqueNivelBaixo].[QuantidadeEstocada] AS [QuantidadeEstocada], 
+    [View_EstoqueNivelBaixo].[NomeCategoria] AS [NomeCategoria], 
+    [View_EstoqueNivelBaixo].[TipoUnidadeMedida] AS [TipoUnidadeMedida]
+    FROM [dbo].[View_EstoqueNivelBaixo] AS [View_EstoqueNivelBaixo]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_OrdemServico" EntityType="Self.View_OrdemServico" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_OrdemServico].[IDOrdemServico] AS [IDOrdemServico], 
+    [View_OrdemServico].[IDUsuario] AS [IDUsuario], 
+    [View_OrdemServico].[IDPrestadorServico] AS [IDPrestadorServico], 
+    [View_OrdemServico].[DataOS] AS [DataOS], 
+    [View_OrdemServico].[EstornoOS] AS [EstornoOS], 
+    [View_OrdemServico].[SituacaoOS] AS [SituacaoOS], 
+    [View_OrdemServico].[Login] AS [Login], 
+    [View_OrdemServico].[NomePrestador] AS [NomePrestador], 
+    [View_OrdemServico].[Documento] AS [Documento], 
+    [View_OrdemServico].[Cidade] AS [Cidade], 
+    [View_OrdemServico].[Estado] AS [Estado], 
+    [View_OrdemServico].[Telefone] AS [Telefone], 
+    [View_OrdemServico].[Celular] AS [Celular], 
+    [View_OrdemServico].[Email] AS [Email], 
+    [View_OrdemServico].[Bairro] AS [Bairro], 
+    [View_OrdemServico].[Logradouro] AS [Logradouro], 
+    [View_OrdemServico].[Defeito] AS [Defeito]
+    FROM [dbo].[View_OrdemServico] AS [View_OrdemServico]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_OrdemServicoItem" EntityType="Self.View_OrdemServicoItem" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_OrdemServicoItem].[IDOrdemServico] AS [IDOrdemServico], 
+    [View_OrdemServicoItem].[IDEquipamento] AS [IDEquipamento], 
+    [View_OrdemServicoItem].[Defeito] AS [Defeito], 
+    [View_OrdemServicoItem].[NomeEquipamento] AS [NomeEquipamento], 
+    [View_OrdemServicoItem].[DataAquisicao] AS [DataAquisicao], 
+    [View_OrdemServicoItem].[MarcaEquipamento] AS [MarcaEquipamento], 
+    [View_OrdemServicoItem].[NumeroSerie] AS [NumeroSerie]
+    FROM [dbo].[View_OrdemServicoItem] AS [View_OrdemServicoItem]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_Permissao" EntityType="Self.View_Permissao" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_Permissao].[IDUsuario] AS [IDUsuario], 
+    [View_Permissao].[IDPerfil] AS [IDPerfil], 
+    [View_Permissao].[DataPermissao] AS [DataPermissao], 
+    [View_Permissao].[Incluir] AS [Incluir], 
+    [View_Permissao].[Alterar] AS [Alterar], 
+    [View_Permissao].[Excluir] AS [Excluir], 
+    [View_Permissao].[Consultar] AS [Consultar], 
+    [View_Permissao].[NomePerfil] AS [NomePerfil], 
+    [View_Permissao].[Login] AS [Login]
+    FROM [dbo].[View_Permissao] AS [View_Permissao]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_Produto" EntityType="Self.View_Produto" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_Produto].[IDProduto] AS [IDProduto], 
+    [View_Produto].[DataCadastro] AS [DataCadastro], 
+    [View_Produto].[DescricaoProduto] AS [DescricaoProduto], 
+    [View_Produto].[CodigoBarras] AS [CodigoBarras], 
+    [View_Produto].[Marca] AS [Marca], 
+    [View_Produto].[Fabricante] AS [Fabricante], 
+    [View_Produto].[PrecoCompra] AS [PrecoCompra], 
+    [View_Produto].[AtivoProduto] AS [AtivoProduto], 
+    [View_Produto].[Foto] AS [Foto], 
+    [View_Produto].[PrecoVenda] AS [PrecoVenda], 
+    [View_Produto].[NomeCategoria] AS [NomeCategoria], 
+    [View_Produto].[TipoUnidadeMedida] AS [TipoUnidadeMedida]
+    FROM [dbo].[View_Produto] AS [View_Produto]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_RegistroEntrada" EntityType="Self.View_RegistroEntrada" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_RegistroEntrada].[IDRegistroEntrada] AS [IDRegistroEntrada], 
+    [View_RegistroEntrada].[IDUsuario] AS [IDUsuario], 
+    [View_RegistroEntrada].[IDFornecedor] AS [IDFornecedor], 
+    [View_RegistroEntrada].[DataEntrada] AS [DataEntrada], 
+    [View_RegistroEntrada].[EstornoEntrada] AS [EstornoEntrada], 
+    [View_RegistroEntrada].[SituacaoEntrada] AS [SituacaoEntrada], 
+    [View_RegistroEntrada].[RazaoSocial] AS [RazaoSocial], 
+    [View_RegistroEntrada].[Cnpj] AS [Cnpj], 
+    [View_RegistroEntrada].[Login] AS [Login], 
+    [View_RegistroEntrada].[QuantidadeEntrada] AS [QuantidadeEntrada], 
+    [View_RegistroEntrada].[DescricaoProduto] AS [DescricaoProduto], 
+    [View_RegistroEntrada].[NomeCategoria] AS [NomeCategoria], 
+    [View_RegistroEntrada].[TipoUnidadeMedida] AS [TipoUnidadeMedida], 
+    [View_RegistroEntrada].[PrecoEntrada] AS [PrecoEntrada]
+    FROM [dbo].[View_RegistroEntrada] AS [View_RegistroEntrada]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_RegistroSaida" EntityType="Self.View_RegistroSaida" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_RegistroSaida].[IDRegistroSaida] AS [IDRegistroSaida], 
+    [View_RegistroSaida].[IDUsuario] AS [IDUsuario], 
+    [View_RegistroSaida].[IDOperacao] AS [IDOperacao], 
+    [View_RegistroSaida].[DataSaida] AS [DataSaida], 
+    [View_RegistroSaida].[EstornoSaida] AS [EstornoSaida], 
+    [View_RegistroSaida].[SituacaoSaida] AS [SituacaoSaida], 
+    [View_RegistroSaida].[Login] AS [Login], 
+    [View_RegistroSaida].[TipoOperacao] AS [TipoOperacao], 
+    [View_RegistroSaida].[QuantidadeSaida] AS [QuantidadeSaida], 
+    [View_RegistroSaida].[DescricaoProduto] AS [DescricaoProduto], 
+    [View_RegistroSaida].[NomeCategoria] AS [NomeCategoria], 
+    [View_RegistroSaida].[TipoUnidadeMedida] AS [TipoUnidadeMedida], 
+    [View_RegistroSaida].[PrecoSaida] AS [PrecoSaida]
+    FROM [dbo].[View_RegistroSaida] AS [View_RegistroSaida]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_RelatorioEntradaProduto" EntityType="Self.View_RelatorioEntradaProduto" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_RelatorioEntradaProduto].[IDRegistroEntrada] AS [IDRegistroEntrada], 
+    [View_RelatorioEntradaProduto].[IDUsuario] AS [IDUsuario], 
+    [View_RelatorioEntradaProduto].[IDFornecedor] AS [IDFornecedor], 
+    [View_RelatorioEntradaProduto].[DataEntrada] AS [DataEntrada], 
+    [View_RelatorioEntradaProduto].[EstornoEntrada] AS [EstornoEntrada], 
+    [View_RelatorioEntradaProduto].[SituacaoEntrada] AS [SituacaoEntrada], 
+    [View_RelatorioEntradaProduto].[IDProduto] AS [IDProduto], 
+    [View_RelatorioEntradaProduto].[QuantidadeEntrada] AS [QuantidadeEntrada], 
+    [View_RelatorioEntradaProduto].[DescricaoProduto] AS [DescricaoProduto], 
+    [View_RelatorioEntradaProduto].[PrecoCompra] AS [PrecoCompra], 
+    [View_RelatorioEntradaProduto].[NomeCategoria] AS [NomeCategoria], 
+    [View_RelatorioEntradaProduto].[TipoUnidadeMedida] AS [TipoUnidadeMedida], 
+    [View_RelatorioEntradaProduto].[RazaoSocial] AS [RazaoSocial], 
+    [View_RelatorioEntradaProduto].[Cnpj] AS [Cnpj], 
+    [View_RelatorioEntradaProduto].[Celular] AS [Celular], 
+    [View_RelatorioEntradaProduto].[Telefone] AS [Telefone], 
+    [View_RelatorioEntradaProduto].[Logradouro] AS [Logradouro], 
+    [View_RelatorioEntradaProduto].[Login] AS [Login], 
+    [View_RelatorioEntradaProduto].[IDRegistroEntradaItem] AS [IDRegistroEntradaItem]
+    FROM [dbo].[View_RelatorioEntradaProduto] AS [View_RelatorioEntradaProduto]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_RelatorioOrdemServico" EntityType="Self.View_RelatorioOrdemServico" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_RelatorioOrdemServico].[IDOrdemServico] AS [IDOrdemServico], 
+    [View_RelatorioOrdemServico].[IDUsuario] AS [IDUsuario], 
+    [View_RelatorioOrdemServico].[IDPrestadorServico] AS [IDPrestadorServico], 
+    [View_RelatorioOrdemServico].[DataOS] AS [DataOS], 
+    [View_RelatorioOrdemServico].[Login] AS [Login], 
+    [View_RelatorioOrdemServico].[IDEquipamento] AS [IDEquipamento], 
+    [View_RelatorioOrdemServico].[Defeito] AS [Defeito], 
+    [View_RelatorioOrdemServico].[NomeEquipamento] AS [NomeEquipamento], 
+    [View_RelatorioOrdemServico].[DataAquisicao] AS [DataAquisicao], 
+    [View_RelatorioOrdemServico].[NumeroSerie] AS [NumeroSerie], 
+    [View_RelatorioOrdemServico].[NomePrestador] AS [NomePrestador], 
+    [View_RelatorioOrdemServico].[Documento] AS [Documento], 
+    [View_RelatorioOrdemServico].[Cidade] AS [Cidade], 
+    [View_RelatorioOrdemServico].[Telefone] AS [Telefone], 
+    [View_RelatorioOrdemServico].[Celular] AS [Celular], 
+    [View_RelatorioOrdemServico].[Email] AS [Email], 
+    [View_RelatorioOrdemServico].[Logradouro] AS [Logradouro], 
+    [View_RelatorioOrdemServico].[EstornoOS] AS [EstornoOS], 
+    [View_RelatorioOrdemServico].[SituacaoOS] AS [SituacaoOS]
+    FROM [dbo].[View_RelatorioOrdemServico] AS [View_RelatorioOrdemServico]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_RelatorioQtdEstoque" EntityType="Self.View_RelatorioQtdEstoque" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_RelatorioQtdEstoque].[IDProduto] AS [IDProduto], 
+    [View_RelatorioQtdEstoque].[DescricaoProduto] AS [DescricaoProduto], 
+    [View_RelatorioQtdEstoque].[CodigoBarras] AS [CodigoBarras], 
+    [View_RelatorioQtdEstoque].[Marca] AS [Marca], 
+    [View_RelatorioQtdEstoque].[Fabricante] AS [Fabricante], 
+    [View_RelatorioQtdEstoque].[PrecoCompra] AS [PrecoCompra], 
+    [View_RelatorioQtdEstoque].[IDUnidadeMedida] AS [IDUnidadeMedida], 
+    [View_RelatorioQtdEstoque].[IDCategoria] AS [IDCategoria], 
+    [View_RelatorioQtdEstoque].[NomeCategoria] AS [NomeCategoria], 
+    [View_RelatorioQtdEstoque].[TipoUnidadeMedida] AS [TipoUnidadeMedida], 
+    [View_RelatorioQtdEstoque].[PrecoVenda] AS [PrecoVenda], 
+    [View_RelatorioQtdEstoque].[QuantidadeEstocada] AS [QuantidadeEstocada], 
+    [View_RelatorioQtdEstoque].[EstoqueMinimo] AS [EstoqueMinimo], 
+    [View_RelatorioQtdEstoque].[EntrouSaiu] AS [EntrouSaiu], 
+    [View_RelatorioQtdEstoque].[Login] AS [Login], 
+    [View_RelatorioQtdEstoque].[DataHora] AS [DataHora]
+    FROM [dbo].[View_RelatorioQtdEstoque] AS [View_RelatorioQtdEstoque]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_RelatorioSaidaProduto" EntityType="Self.View_RelatorioSaidaProduto" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_RelatorioSaidaProduto].[IDRegistroSaida] AS [IDRegistroSaida], 
+    [View_RelatorioSaidaProduto].[IDUsuario] AS [IDUsuario], 
+    [View_RelatorioSaidaProduto].[IDOperacao] AS [IDOperacao], 
+    [View_RelatorioSaidaProduto].[DataSaida] AS [DataSaida], 
+    [View_RelatorioSaidaProduto].[IDProduto] AS [IDProduto], 
+    [View_RelatorioSaidaProduto].[QuantidadeSaida] AS [QuantidadeSaida], 
+    [View_RelatorioSaidaProduto].[DescricaoProduto] AS [DescricaoProduto], 
+    [View_RelatorioSaidaProduto].[TipoOperacao] AS [TipoOperacao], 
+    [View_RelatorioSaidaProduto].[Login] AS [Login], 
+    [View_RelatorioSaidaProduto].[NomeCategoria] AS [NomeCategoria], 
+    [View_RelatorioSaidaProduto].[TipoUnidadeMedida] AS [TipoUnidadeMedida], 
+    [View_RelatorioSaidaProduto].[PrecoVenda] AS [PrecoVenda], 
+    [View_RelatorioSaidaProduto].[EstornoSaida] AS [EstornoSaida], 
+    [View_RelatorioSaidaProduto].[SituacaoSaida] AS [SituacaoSaida]
+    FROM [dbo].[View_RelatorioSaidaProduto] AS [View_RelatorioSaidaProduto]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="View_SaidaProdutoItem" EntityType="Self.View_SaidaProdutoItem" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_SaidaProdutoItem].[IDRegistroSaidaItem] AS [IDRegistroSaidaItem], 
+    [View_SaidaProdutoItem].[IDRegistroSaida] AS [IDRegistroSaida], 
+    [View_SaidaProdutoItem].[IDProduto] AS [IDProduto], 
+    [View_SaidaProdutoItem].[QuantidadeSaida] AS [QuantidadeSaida], 
+    [View_SaidaProdutoItem].[PrecoSaida] AS [PrecoSaida], 
+    [View_SaidaProdutoItem].[DescricaoProduto] AS [DescricaoProduto], 
+    [View_SaidaProdutoItem].[TotalSaida] AS [TotalSaida]
+    FROM [dbo].[View_SaidaProdutoItem] AS [View_SaidaProdutoItem]</DefiningQuery>
+    </EntitySet>
+    <AssociationSet Name="FK_Estoque_Produto" Association="Self.FK_Estoque_Produto">
+      <End Role="Produto" EntitySet="Produto" />
+      <End Role="Estoque" EntitySet="Estoque" />
+    </AssociationSet>
+    <AssociationSet Name="FK_EstoqueMovimentado_Produto" Association="Self.FK_EstoqueMovimentado_Produto">
+      <End Role="Produto" EntitySet="Produto" />
+      <End Role="EstoqueMovimentado" EntitySet="EstoqueMovimentado" />
+    </AssociationSet>
+    <AssociationSet Name="FK_EstoqueMovimentado_Usuario" Association="Self.FK_EstoqueMovimentado_Usuario">
+      <End Role="Usuario" EntitySet="Usuario" />
+      <End Role="EstoqueMovimentado" EntitySet="EstoqueMovimentado" />
+    </AssociationSet>
+    <AssociationSet Name="FK_OrdemServico_PrestadorServico" Association="Self.FK_OrdemServico_PrestadorServico">
+      <End Role="PrestadorServico" EntitySet="PrestadorServico" />
+      <End Role="OrdemServico" EntitySet="OrdemServico" />
+    </AssociationSet>
+    <AssociationSet Name="FK_OrdemServico_Usuario" Association="Self.FK_OrdemServico_Usuario">
+      <End Role="Usuario" EntitySet="Usuario" />
+      <End Role="OrdemServico" EntitySet="OrdemServico" />
+    </AssociationSet>
+    <AssociationSet Name="FK_OrdemServicoItem_Equipamento" Association="Self.FK_OrdemServicoItem_Equipamento">
+      <End Role="Equipamento" EntitySet="Equipamento" />
+      <End Role="OrdemServicoItem" EntitySet="OrdemServicoItem" />
+    </AssociationSet>
+    <AssociationSet Name="FK_OrdemServicoItem_OrdemServico" Association="Self.FK_OrdemServicoItem_OrdemServico">
+      <End Role="OrdemServico" EntitySet="OrdemServico" />
+      <End Role="OrdemServicoItem" EntitySet="OrdemServicoItem" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PermissaoUsuario_Perfil" Association="Self.FK_PermissaoUsuario_Perfil">
+      <End Role="Perfil" EntitySet="Perfil" />
+      <End Role="PermissaoUsuario" EntitySet="PermissaoUsuario" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PermissaoUsuario_Usuario" Association="Self.FK_PermissaoUsuario_Usuario">
+      <End Role="Usuario" EntitySet="Usuario" />
+      <End Role="PermissaoUsuario" EntitySet="PermissaoUsuario" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Preco_Produto" Association="Self.FK_Preco_Produto">
+      <End Role="Produto" EntitySet="Produto" />
+      <End Role="Preco" EntitySet="Preco" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Produto_Categoria" Association="Self.FK_Produto_Categoria">
+      <End Role="Categoria" EntitySet="Categoria" />
+      <End Role="Produto" EntitySet="Produto" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Produto_UnidadeMedida" Association="Self.FK_Produto_UnidadeMedida">
+      <End Role="UnidadeMedida" EntitySet="UnidadeMedida" />
+      <End Role="Produto" EntitySet="Produto" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RegistroEntrada_Fornecedor" Association="Self.FK_RegistroEntrada_Fornecedor">
+      <End Role="Fornecedor" EntitySet="Fornecedor" />
+      <End Role="RegistroEntrada" EntitySet="RegistroEntrada" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RegistroEntrada_Usuario" Association="Self.FK_RegistroEntrada_Usuario">
+      <End Role="Usuario" EntitySet="Usuario" />
+      <End Role="RegistroEntrada" EntitySet="RegistroEntrada" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RegistroEntradaItem_Produto" Association="Self.FK_RegistroEntradaItem_Produto">
+      <End Role="Produto" EntitySet="Produto" />
+      <End Role="RegistroEntradaItem" EntitySet="RegistroEntradaItem" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RegistroEntradaItem_RegistroEntrada" Association="Self.FK_RegistroEntradaItem_RegistroEntrada">
+      <End Role="RegistroEntrada" EntitySet="RegistroEntrada" />
+      <End Role="RegistroEntradaItem" EntitySet="RegistroEntradaItem" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RegistroSaida_Operacao" Association="Self.FK_RegistroSaida_Operacao">
+      <End Role="Operacao" EntitySet="Operacao" />
+      <End Role="RegistroSaida" EntitySet="RegistroSaida" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RegistroSaida_Usuario" Association="Self.FK_RegistroSaida_Usuario">
+      <End Role="Usuario" EntitySet="Usuario" />
+      <End Role="RegistroSaida" EntitySet="RegistroSaida" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RegistroSaidaItem_Produto" Association="Self.FK_RegistroSaidaItem_Produto">
+      <End Role="Produto" EntitySet="Produto" />
+      <End Role="RegistroSaidaItem" EntitySet="RegistroSaidaItem" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RegistroSaidaItem_RegistroSaida" Association="Self.FK_RegistroSaidaItem_RegistroSaida">
+      <End Role="RegistroSaida" EntitySet="RegistroSaida" />
+      <End Role="RegistroSaidaItem" EntitySet="RegistroSaidaItem" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Usuario_Funcionario" Association="Self.FK_Usuario_Funcionario">
+      <End Role="Funcionario" EntitySet="Funcionario" />
+      <End Role="Usuario" EntitySet="Usuario" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,634 @@
+﻿<Window x:Class="PanificaSoft.View.FrmSaidaProduto"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         xmlns:local="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+        Title="Saída de Produto"
+        Height="600" 
+        Width="1000" 
+        Background="{DynamicResource gradienteJanela}"
+        WindowStartupLocation="CenterOwner"      
+        FocusManager.FocusedElement="{Binding ElementName=txtCodigo}" WindowStyle="ThreeDBorderWindow" Loaded="Window_Loaded" ResizeMode="CanMinimize" >
+
+    <Window.Resources>
+        <Style x:Key="fonte" TargetType="Label">
+            <Setter  Property="FontSize" Value="15"/>
+        </Style>
+        <LinearGradientBrush x:Key="gradienteJanela" EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="SteelBlue" Offset="1" />
+            <GradientStop Color="LightSteelBlue" Offset="0" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="gradiente" EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="White" Offset="1" />
+            <GradientStop Color="LightSteelBlue" Offset="0" />
+            <GradientStop Color="White" Offset="1" />
+        </LinearGradientBrush>
+    </Window.Resources>
+
+    <Grid ShowGridLines="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <TabControl Height="545"
+                    Width="960" 
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top" 
+                    Grid.Row="1"
+                    Margin="4" >
+
+            <TabItem Header="Movimentação"                  
+                     Style="{StaticResource tabPersonalizado}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+
+                    </Grid.ColumnDefinitions>
+                    <WrapPanel  Grid.Row="0"
+                                Grid.Column="0" 
+                                Orientation="Horizontal" 
+                                Width="540" 
+                                HorizontalAlignment="Left">
+                        <Button x:Name="btnNovaSaida" 
+                                Style="{StaticResource botaoEstilizado}"
+                                Width="70"  
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left" 
+                                 Margin="5,0,5,1" 
+                                 
+                                TabIndex="14" Click="btnNovaSaida_Click" >
+                            <DockPanel>
+                                <Label HorizontalAlignment="Center" 
+                                       DockPanel.Dock="Bottom" 
+                                       Content="Novo"/>
+                                <Image Source="/Images/novo_documento.png" 
+                                       Width="48"
+                                       Height="48"/>
+                            </DockPanel>
+                        </Button>
+                        <Button x:Name="btnCancelarSaida" 
+                                Style="{StaticResource botaoEstilizado}"
+                                Width="80"  
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left" 
+                                 Margin="5,0,5,1" 
+                                 
+                                TabIndex="13" Click="btnCancelarSaida_Click" >
+                            <DockPanel>
+                                <Label HorizontalAlignment="Center" 
+                                       DockPanel.Dock="Bottom" 
+                                       Content="Cancelar"/>
+                                <Image Source="/Images/cancel.png" 
+                                       Width="48"
+                                       Height="48"/>
+                            </DockPanel>
+                        </Button>
+                        <Button Style="{StaticResource botaoEstilizado}"
+                                Width="80" 
+                                VerticalAlignment="Top" 
+                                HorizontalAlignment="Left"  
+                                 Margin="5,0,5,1"  
+                                TabIndex="4" x:Name="btnAbrirSaidaProduto" Click="btnAbrirSaidaProduto_Click" >
+                            <DockPanel>
+                                <Label HorizontalAlignment="Center"
+                                       DockPanel.Dock="Bottom" 
+                                       Content="Abrir"/>
+                                <Image Source="/Images/open.png" 
+                                       Width="48"
+                                       Height="48"/>
+                            </DockPanel>
+                        </Button>
+                        <Button Style="{StaticResource botaoEstilizado}"
+                                Width="80" 
+                                VerticalAlignment="Top" 
+                                HorizontalAlignment="Left"  
+                                Margin="5,0,5,1" 
+                                TabIndex="10" x:Name="btnFinalizarSaidaProduto" Click="btnFinalizarSaidaProduto_Click" >
+                            <DockPanel>
+                                <Label HorizontalAlignment="Center" 
+                                       DockPanel.Dock="Bottom"
+                                       Content="Finalizar"/>
+                                <Image Source="/Images/Modify.png" 
+                                       Width="48" 
+                                       Height="48"/>
+                            </DockPanel>
+                        </Button>
+                        <Button Style="{StaticResource botaoEstilizado}"
+                                Width="80"
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left"  
+                                Margin="5,0,5,1" 
+                                TabIndex="11" x:Name="btnDesativarSaidaProduto" Click="btnDesativarSaidaProduto_Click" >
+                            <DockPanel>
+                                <Label HorizontalAlignment="Center"
+                                       DockPanel.Dock="Bottom"
+                                       Content="Estornar"/>
+                                <Image Source="/Images/file_delete.png"
+                                       Width="48" 
+                                       Height="48"/>
+                            </DockPanel>
+                        </Button>
+                        <Button Style="{StaticResource botaoEstilizado}" 
+                                Width="80" 
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left"
+                                 Margin="5,0,5,1" 
+                                TabIndex="12" x:Name="btnSair" Click="btnSair_Click" >
+                            <DockPanel>
+                                <Label HorizontalAlignment="Center"
+                                       DockPanel.Dock="Bottom"
+                                       Content="Sair"/>
+                                <Image Source="/Images/fechar.png"
+                                       Width="48"
+                                       Height="48"/>
+                            </DockPanel>
+                        </Button>
+                     
+                    </WrapPanel>
+                    <GroupBox Header="Situação da Saída de Produto"
+                                      Grid.Column="7"
+                                      Grid.Row="0" 
+                                      Grid.RowSpan="1" 
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Center"
+                                      Height="70" 
+                                      Margin="18,12,12,2">
+                        <StackPanel Height="40" 
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top">
+                            <RadioButton  GroupName="Situação"
+                                                  x:Name="rdbAberto"
+                                                  Content="ABERTO" 
+                                                  IsChecked="True"
+                                                  TabIndex="9" />
+                            <RadioButton GroupName="Situação"
+                                                 x:Name="rdbFinalizado"
+                                                 Content="FINALIZADO"
+                                                 TabIndex="10"  />
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox HorizontalAlignment="Left" 
+                              Width="940" 
+                              Height="408"
+                              VerticalAlignment="Center"
+                              Header="Entrada de Produto"
+                              Grid.Row="1" 
+                              Grid.ColumnSpan="1"
+                              Margin="2"
+                              >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                            </Grid.ColumnDefinitions>
+                            <GroupBox Grid.Row="0" 
+                                      Grid.Column="0"  
+                                      Width="420"
+                                      Header="Dados do Emitente"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Top">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="auto"/>
+
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="100"/>
+
+                                    </Grid.ColumnDefinitions>
+
+                                    <Label x:Name="lblCodigo"
+                                           Grid.Row="0"
+                                           Grid.Column="0" 
+                                           Content="Código" 
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Top" 
+                                           Margin="2,1,0,0"/>
+                                    <TextBox Template="{StaticResource TextBoxArredondado}"
+                                             Grid.Row="1"
+                                             Grid.Column="0" 
+                                             x:Name="txtCodigoSaidaProduto"
+                                             Height="30" 
+                                             Width="99"
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Top" 
+                                             Margin="2,0,0,0"
+                                             TabIndex="0" LostKeyboardFocus="txtCodigoSaidaProduto_LostKeyboardFocus" MaxLength="10" PreviewTextInput="txtCodigoSaidaProduto_PreviewTextInput"                                                                    
+                                             />
+                                    <Label Grid.Row="0"
+                                           Grid.Column="1"
+                                           Content="Cód. Usuário"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Top" 
+                                           Margin="2,1,0,0"/>
+                                    <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                             Grid.Row="1"
+                                             Grid.Column="1" 
+                                             x:Name="txtCodigoUsuario" 
+                                             Height="30" 
+                                             Width="99"
+                                             HorizontalAlignment="Left" 
+                                             VerticalAlignment="Top" 
+                                             Margin="2,0,0,0"
+                                             TabIndex="1" 
+                                             MaxLength="10"
+                                             IsReadOnly="True"/>
+
+                                    <Label Grid.Row="0"
+                                           Grid.Column="2"                                          
+                                           Content="Usuario"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Top" 
+                                           Margin="2,1,0,0"/>
+                                    <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                             Grid.Row="1"
+                                             Grid.Column="2"
+                                             Grid.ColumnSpan="4"
+                                             x:Name="txtUsuarioLogado" 
+                                             Height="30"
+                                             Width="200" 
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Top"
+                                             Margin="2,0,0,0"
+                                             TabIndex="2" 
+                                             MaxLength="30"
+                                             IsReadOnly="True"/>
+                                </Grid>
+
+                            </GroupBox>
+
+                            <GroupBox Grid.Row="0"
+                                    Grid.RowSpan="5"
+                                    Grid.Column="4"
+                                    Grid.ColumnSpan="6"
+                                    Margin="340,0,0,0" 
+                                      Width="410"
+                                    Header="Tipo de Operação"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition Width="auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Label  Grid.Row="0"
+                                            Grid.Column="0" 
+                                            Content="Código" 
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top" 
+                                            Margin="2,1,0,0"/>
+                                    <ComboBox Style="{StaticResource comboEstilo}"
+                                     Grid.Row="1"
+                                     Grid.Column="0"
+                                     Grid.ColumnSpan="4"
+                                     x:Name="cboOperacao" 
+                                     Height="30"
+                                     Width="396" 
+                                     HorizontalAlignment="Left"
+                                     VerticalAlignment="Top"
+                                     Margin="2,0,2,0"
+                                     TabIndex="3" 
+                                     ItemsSource="{Binding}" SelectionChanged="cboOperacao_SelectionChanged"
+                                     />
+
+                                    <!--<TextBox Template="{StaticResource TextBoxArredondado}"
+                                             Grid.Row="1"
+                                             Grid.Column="0"                                             
+                                             Height="30" 
+                                             Width="96"
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Top" 
+                                             Margin="2,0,0,0"
+                                             TabIndex="0"                                                                    
+                                              x:Name="txtCodigoOperacao" LostKeyboardFocus="txtCódigoOperacao_LostKeyboardFocus" MaxLength="10" />-->
+                                    <!--<Label Grid.Row="0"
+                                           Grid.Column="1"                                           
+                                           Content="Operação"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Top" 
+                                           Margin="2,1,0,0"/>
+                                    <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                             Grid.Row="1"
+                                             Grid.Column="1"                                              
+                                             Height="30" 
+                                             Width="296"
+                                             HorizontalAlignment="Left" 
+                                             VerticalAlignment="Top" 
+                                             Margin="2,0,0,0"
+                                             TabIndex="2"
+                                             x:Name="txtTipoOperacao" MaxLength="50"/>-->
+
+                                </Grid>
+                            </GroupBox>
+                            <GroupBox Header="Estornar ?"
+                                      Grid.Column="7"
+                                      Grid.Row="0" 
+                                      Grid.RowSpan="2" 
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Center"
+                                      Height="70" 
+                                      Margin="10,0,2,12">
+                                <StackPanel Height="40" 
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top">
+                                    <RadioButton  GroupName="Estornar"
+                                                  x:Name="rdbNao"
+                                                  Content="Nao" 
+                                                  IsChecked="True"
+                                                  TabIndex="9" />
+                                    <RadioButton GroupName="Estornar"
+                                                 x:Name="rdbSim"
+                                                 Content="Sim"
+                                                 TabIndex="10"  />
+                                </StackPanel>
+                            </GroupBox>
+                            <GroupBox Grid.Row="2"                                    
+                                      Header="Produto"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Top">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="15"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Label 
+                                           Grid.Row="0"
+                                           Grid.Column="0"
+                                           Grid.ColumnSpan="2"
+                                           Content="Código" 
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Top" 
+                                           Margin="2,1,0,0"/>
+                                    <TextBox Template="{StaticResource TextBoxArredondado}"
+                                             Grid.Row="1"
+                                             Grid.Column="0"                                            
+                                             Height="30" 
+                                             Width="96"
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Top" 
+                                             Margin="2,0,0,0"
+                                                                                                              
+                                            x:Name="txtCodigoProdutoItem" MaxLength="10" PreviewTextInput="txtCodigoProdutoItem_PreviewTextInput" />
+                                    <Label Grid.Row="0"
+                                           Grid.Column="1"
+                                           Grid.ColumnSpan="4"
+                                           Content="Código de Barras"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Top" 
+                                           Margin="2,1,0,0"/>
+                                    <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                             Grid.Row="1"
+                                             Grid.Column="1"
+                                             Grid.ColumnSpan="3"
+                                             Height="30"
+                                             Width="160" 
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Top"
+                                             Margin="2,0,2,0"
+                                             TabIndex="5"
+                                             x:Name="txtCodigoBarras" KeyUp="txtCodigoBarras_KeyUp" MaxLength="13"/>
+                                    <Label Grid.Row="2"
+                                           Grid.Column="0"
+                                           Grid.ColumnSpan="4"
+                                           Content="Descrição"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Top" 
+                                           Margin="2,1,0,0"/>
+                                    <!--<ComboBox Style="{StaticResource comboEstilo}"
+                                             Grid.Row="3"
+                                             Grid.Column="0" 
+                                              Grid.ColumnSpan="5"
+                                             Height="30" 
+                                             Width="296"
+                                             HorizontalAlignment="Left" 
+                                             VerticalAlignment="Top" 
+                                             Margin="2,0,0,0"
+                                             TabIndex="2"
+                                              x:Name="cboProdutoItem" SelectionChanged="cboProdutoItem_SelectionChanged"/>-->
+                                    <TextBox Template="{StaticResource TextBoxArredondado}"
+                                             Grid.Row="3"
+                                             Grid.Column="0" 
+                                              Grid.ColumnSpan="5"
+                                             Height="30" 
+                                             Width="246"
+                                             HorizontalAlignment="Left" 
+                                             VerticalAlignment="Top" 
+                                             Margin="2,0,0,0"
+                                              
+                                              x:Name="txtDescricaoProduto" />
+                                    <Label Grid.Row="0" 
+                                           Grid.Column="2"
+                                           Grid.ColumnSpan="2"
+                                           Content="Quantidade"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Center" 
+                                           Margin="70,0,0,0"
+                                           Style="{StaticResource fonte}"/>
+
+                                    <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                             Grid.Row="1"
+                                             Grid.Column="2"
+                                             Grid.ColumnSpan="3"
+                                             Height="30"
+                                             Width="96" 
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Top"
+                                             Margin="70,0,2,0"
+                                             TabIndex="6"
+                                             x:Name="txtQtdItem" MaxLength="50" PreviewTextInput="txtQtdItem_PreviewTextInput"/>
+                                    <Label Grid.Row="4" 
+                                           Grid.Column="0"
+                                           Grid.ColumnSpan="2"
+                                           Content="Preço de Saída"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Center" 
+                                           Margin="2,0,0,0"
+                                           Style="{StaticResource fonte}"/>
+
+                                    <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                             Grid.Row="5"
+                                             Grid.Column="0"
+                                             Grid.ColumnSpan="3"
+                                             Height="30"
+                                             Width="130" 
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Top"
+                                             Margin="2,0,2,0"
+                                           
+                                             x:Name="txtValorUnitItem" MaxLength="20"/>
+                                    <!--<Label Grid.Row="2" 
+                                           Grid.Column="1"
+                                           Grid.ColumnSpan="2"
+                                           Content="Valor Unitário"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Center" 
+                                           Margin="10,10,0,20"
+                                           Style="{StaticResource fonte}" Grid.RowSpan="2"/>
+
+                                    <TextBox Template="{StaticResource TextBoxArredondado}" 
+                                             Grid.Row="3"
+                                             Grid.Column="1"
+                                             Grid.ColumnSpan="3"
+                                             Height="30"
+                                             Width="130" 
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Top"
+                                             Margin="2,0,2,0"
+                                             TabIndex="1"/>-->
+                                    <Button Style="{StaticResource botaoEstilizado}"
+                                            Grid.Row="3"
+                                            Grid.RowSpan="5"
+                                            Grid.Column="2"
+                                            Grid.ColumnSpan="2"
+                                            Width="50"  
+                                            VerticalAlignment="Top"
+                                            HorizontalAlignment="Left" 
+                                             Margin="55,0,5,1"                           
+                                             TabIndex="7"
+                                            x:Name="btnBuscarProduto" Click="btnBuscarProduto_Click" >
+
+                                        <DockPanel>
+                                            <Label HorizontalAlignment="Center" 
+                                       DockPanel.Dock="Left" 
+                                       Content=". . ."/>
+                                            <Image Source="/Images/search_.png" 
+                                       Width="16"
+                                       Height="16"/>
+                                        </DockPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource botaoEstilizado}"
+                                            Grid.Row="3"
+                                            Grid.RowSpan="5"
+                                            Grid.Column="3"
+                                            Grid.ColumnSpan="2"
+                                            Width="80"  
+                                            VerticalAlignment="Top"
+                                            HorizontalAlignment="Left" 
+                                             Margin="10,0,5,1"                           
+                                             TabIndex="8" 
+                                            x:Name="btnIncluirItem" Click="btnIncluirItem_Click">
+
+                                        <DockPanel>
+                                            <Label HorizontalAlignment="Center" 
+                                       DockPanel.Dock="Left" 
+                                       Content="Incluir"/>
+                                            <Image Source="/Images/Add.png" 
+                                       Width="16"
+                                       Height="16"/>
+                                        </DockPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource botaoEstilizado}"
+                                            Grid.Row="4"
+                                            Grid.RowSpan="5"
+                                            Grid.Column="3"
+                                            Grid.ColumnSpan="2"
+                                            Width="80"  
+                                            VerticalAlignment="Top"
+                                            HorizontalAlignment="Left" 
+                                             Margin="10,13,5,1"                                 
+                                             TabIndex="9" 
+                                            x:Name="btnRetirarItem" Click="btnRetirarItem_Click">
+
+                                        <DockPanel>
+                                            <Label HorizontalAlignment="Center" 
+                                       DockPanel.Dock="Left" 
+                                       Content="Retirar"/>
+                                            <Image Source="/Images/Delete.png" 
+                                       Width="16"
+                                       Height="16"/>
+                                        </DockPanel>
+                                    </Button>
+
+                                    <DataGrid  x:Name="dgSaidaProduto" 
+                                                Grid.Row="0"
+                                               Grid.RowSpan="8"
+                                               Grid.Column="4"
+                                               Grid.ColumnSpan="6"
+                                               Width="510" 
+                                               Height="250"
+                                               VerticalAlignment="Top"
+                                               HorizontalAlignment="Left"
+                                               CanUserDeleteRows="False" 
+                                               Margin="2,5,0,5"  
+                                               MinRowHeight="25"
+                                               AutoGenerateColumns="False" 
+                                               IsReadOnly="True"
+                                               CanUserResizeColumns="True"                                               
+                                               RowHeaderWidth="0"
+                                               AlternatingRowBackground="{StaticResource gradiente}"
+                                       Style="{StaticResource dgPersonalizado}">
+                                        <DataGrid.Columns >
+                                            <!--<DataGridTextColumn Header="Código" 
+                                                Binding="{Binding IDRegistroSaidaItem}"
+                                                Width="90"  />-->
+                                            <DataGridTextColumn Header="Código Produto" 
+                                                Binding="{Binding IDProduto}"
+                                                Width="120"  />
+                                            <DataGridTextColumn Header="Produto" 
+                                                Binding="{Binding DescricaoProduto}" 
+                                                Width="130" />
+                                            <DataGridTextColumn Header="Quantidade "
+                                                Width="90" Binding="{Binding QuantidadeSaida}"/>
+                                            <DataGridTextColumn Header="Valor Únit." 
+                                                Width="90" Binding="{Binding PrecoSaida}" />
+                                            <DataGridTextColumn Header="Valor Total" Binding="{Binding TotalSaida}"
+                                                Width="90" />
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Grid>
+                            </GroupBox>
+
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+
+</Window>
+
